@@ -5075,3 +5075,87 @@ syncViewWithHash();
 </script>
 </body>
 </html>
+<script>
+(function () {
+  function fixStorefrontLayout() {
+    // 1. Ensure box-sizing is applied cleanly across elements
+    const boxStyle = document.createElement("style");
+    boxStyle.id = "ac-runtime-fix-style";
+    boxStyle.textContent = `
+      *, *::before, *::after {
+        box-sizing: border-box !important;
+      }
+      html, body {
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+      }
+      .search-wrap svg {
+        width: 17px !important;
+        height: 17px !important;
+        max-width: 17px !important;
+        max-height: 17px !important;
+        flex-shrink: 0 !important;
+      }
+      @media (max-width: 760px) {
+        .hero-banner {
+          flex-direction: column !important;
+          align-items: stretch !important;
+          padding: 20px 16px !important;
+        }
+        .hero-cards {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 8px !important;
+          width: 100% !important;
+        }
+        .offer-card {
+          min-width: 0 !important;
+          padding: 10px 6px !important;
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 12px !important;
+        }
+        .card {
+          min-width: 0 !important;
+        }
+        .pic-box {
+          height: 145px !important;
+        }
+        .card-actions {
+          grid-template-columns: 1fr !important;
+        }
+      }
+    `;
+    if (!document.getElementById("ac-runtime-fix-style")) {
+      document.head.appendChild(boxStyle);
+    }
+
+    // 2. Repair any unclosed braces in existing <style> tags so later CSS rules parse
+    document.querySelectorAll("style:not(#ac-runtime-fix-style)").forEach((st) => {
+      const text = st.textContent || "";
+      const opens = (text.match(/\{/g) || []).length;
+      const closes = (text.match(/\}/g) || []).length;
+      if (opens > closes) {
+        st.textContent = text + "\n" + "}".repeat(opens - closes);
+      }
+    });
+
+    // 3. Re-trigger renderers if they exist
+    if (typeof refreshOwnerButtons === "function") refreshOwnerButtons();
+    if (typeof renderNavAndBubbles === "function") renderNavAndBubbles();
+    if (typeof renderGrid === "function") renderGrid();
+    if (typeof updateShowAllButtonState === "function") updateShowAllButtonState();
+    if (typeof renderBag === "function") renderBag();
+    if (typeof syncViewWithHash === "function") syncViewWithHash();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", fixStorefrontLayout);
+  } else {
+    fixStorefrontLayout();
+  }
+})();
+</script>
+</body>
+</html>
