@@ -142,6 +142,31 @@ header{
   align-items:center;
   gap:10px;
   flex-shrink:0;
+  flex-wrap:wrap;
+}
+.owner-hdr-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--surface);
+  color:var(--ink);
+  border:2px solid var(--pink);
+  border-radius:8px;
+  padding:8px 13px;
+  font-weight:800;
+  font-size:.84rem;
+  box-shadow:0 2px 10px rgba(252,39,121,.12);
+  transition:all .18s;
+}
+.owner-hdr-btn:hover{
+  background:var(--soft-pink);
+  color:var(--pink-dark);
+  transform:translateY(-1px);
+}
+.owner-hdr-btn.unlocked{
+  background:var(--ok-bg);
+  color:var(--ok);
+  border-color:var(--ok);
 }
 .wish-btn{
   display:inline-flex;
@@ -268,7 +293,7 @@ header{
 }
 .btn-pink:hover{background:var(--pink-dark)}
 .btn-white{
-  background:#fff;
+  background:var(--surface);
   color:var(--pink);
   border:1px solid var(--pink);
   border-radius:8px;
@@ -385,6 +410,10 @@ header{
   box-shadow:var(--shadow-hover);
   border-color:var(--pink-light);
 }
+.card.disabled-card{
+  opacity:.72;
+  border-style:dashed;
+}
 .badge-top{
   position:absolute;
   top:10px;
@@ -399,6 +428,25 @@ header{
 }
 .badge-best{background:#fff0f5;color:var(--pink);border:1px solid #ffc2da}
 .badge-offer{background:#e8f7ef;color:#0f8a4c;border:1px solid #b8ebd0}
+.badge-new{background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe}
+.badge-bridal{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
+.badge-none{background:rgba(25,25,25,.72);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.badge-disabled{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.stock-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:.69rem;
+  font-weight:800;
+  padding:2px 7px;
+  border-radius:99px;
+  margin-top:2px;
+  align-self:flex-start;
+}
+.stock-low{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
+.stock-out{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.stock-in{background:var(--ok-bg);color:var(--ok)}
+
 .heart-btn{
   position:absolute;
   top:8px;
@@ -426,8 +474,16 @@ header{
   justify-content:center;
   position:relative;
   border-bottom:1px solid var(--line);
+  cursor:pointer;
+  overflow:hidden;
 }
 .pic-emoji{font-size:4.1rem;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.08))}
+.prod-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
 .shade-pill{
   position:absolute;
   bottom:8px;
@@ -439,6 +495,33 @@ header{
   padding:3px 9px;
   border-radius:99px;
   border:1px solid rgba(0,0,0,.06);
+  z-index:2;
+}
+.mini-swatches{
+  position:absolute;
+  bottom:8px;
+  right:10px;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  background:rgba(255,255,255,.92);
+  padding:4px 7px;
+  border-radius:99px;
+  border:1px solid rgba(0,0,0,.06);
+  z-index:2;
+}
+.mini-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.22);
+  display:inline-block;
+}
+.mini-more{
+  font-size:.66rem;
+  font-weight:800;
+  color:#333;
+  margin-left:1px;
 }
 
 .card-body{
@@ -461,11 +544,27 @@ header{
   font-weight:700;
   color:var(--ink);
   line-height:1.3;
+  cursor:pointer;
+  transition:color .15s;
 }
+.prod-title:hover{color:var(--pink)}
 .prod-desc{
   font-size:.8rem;
   color:var(--mute);
 }
+.shades-link{
+  align-self:flex-start;
+  background:var(--soft-pink);
+  color:var(--pink);
+  border:1px solid var(--pink-light);
+  border-radius:6px;
+  padding:4px 8px;
+  font-size:.73rem;
+  font-weight:700;
+  margin-top:2px;
+  transition:background .15s,color .15s;
+}
+.shades-link:hover{background:var(--pink);color:#fff}
 .rating-row{
   display:flex;
   align-items:center;
@@ -513,7 +612,7 @@ header{
   font-size:.82rem;
   transition:all .18s;
 }
-.btn-add:hover{background:var(--soft-pink)}
+.btn-add:hover:not(:disabled){background:var(--soft-pink)}
 .btn-buy{
   background:var(--pink);
   color:#fff;
@@ -524,7 +623,397 @@ header{
   font-size:.82rem;
   transition:background .18s;
 }
-.btn-buy:hover{background:var(--pink-dark);border-color:var(--pink-dark)}
+.btn-buy:hover:not(:disabled){background:var(--pink-dark);border-color:var(--pink-dark)}
+.btn-add:disabled,.btn-buy:disabled,.detail-add-btn:disabled,.detail-buy-btn:disabled{
+  opacity:.48;
+  cursor:not-allowed;
+  filter:grayscale(.35);
+}
+
+/* ====== DEDICATED PRODUCT DETAIL & SHADE SELECTOR PAGE ====== */
+.detail-view{display:none}
+.detail-view.active{display:block}
+.store-view.hidden{display:none}
+
+.detail-topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 16px;
+  margin-bottom:18px;
+  box-shadow:var(--shadow);
+}
+.back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--soft-pink);
+  color:var(--pink);
+  border:1px solid var(--pink-light);
+  border-radius:8px;
+  padding:8px 14px;
+  font-weight:800;
+  font-size:.86rem;
+  transition:all .16s;
+}
+.back-btn:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
+.breadcrumb{
+  font-size:.82rem;
+  color:var(--mute);
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.breadcrumb a{color:var(--pink);text-decoration:none;font-weight:700}
+.breadcrumb a:hover{text-decoration:underline}
+
+.detail-panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px;
+  box-shadow:var(--shadow);
+  display:grid;
+  grid-template-columns:minmax(280px,430px) 1fr;
+  gap:28px;
+  align-items:start;
+}
+
+.stage-wrap{display:flex;flex-direction:column;gap:12px}
+.detail-stage{
+  height:360px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  transition:background .3s ease,box-shadow .3s ease;
+}
+.stage-glow{
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  filter:blur(42px);
+  opacity:.42;
+  pointer-events:none;
+  transition:background .3s ease;
+}
+.stage-emoji{
+  font-size:6.2rem;
+  line-height:1;
+  position:relative;
+  z-index:1;
+  filter:drop-shadow(0 12px 20px rgba(0,0,0,.14));
+  transition:transform .25s ease;
+}
+.stage-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:relative;
+  z-index:1;
+  transition:transform .25s ease;
+}
+.detail-stage:hover .stage-emoji,.detail-stage:hover .stage-img{transform:scale(1.04)}
+.stage-active-chip{
+  position:absolute;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:2;
+  margin-top:0;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,255,255,.94);
+  color:#191919;
+  padding:6px 14px;
+  border-radius:99px;
+  font-size:.82rem;
+  font-weight:800;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  border:1px solid rgba(0,0,0,.08);
+}
+.stage-dot{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  border:1.5px solid rgba(0,0,0,.25);
+  flex-shrink:0;
+}
+.stage-perks{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.perk-box{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 10px;
+  text-align:center;
+  font-size:.75rem;
+  font-weight:700;
+  color:var(--mute);
+}
+.perk-box b{display:block;color:var(--ink);font-size:.8rem;margin-bottom:2px}
+
+.detail-info{display:flex;flex-direction:column;gap:12px}
+.detail-meta-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.detail-brand{
+  font-size:.76rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--pink);
+  background:var(--soft-pink);
+  padding:4px 10px;
+  border-radius:99px;
+}
+.detail-title{
+  margin:0;
+  font-size:clamp(1.45rem,2.8vw,2.05rem);
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.15;
+}
+.detail-desc{
+  margin:0;
+  color:var(--mute);
+  font-size:.94rem;
+}
+.detail-price-box{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:12px 14px;
+  background:var(--bg);
+  border-radius:10px;
+  border:1px solid var(--line);
+}
+.detail-sell{font-size:1.55rem;font-weight:800;color:var(--ink)}
+.detail-mrp{font-size:1rem;color:var(--mute);text-decoration:line-through}
+.detail-off{
+  background:var(--ok-bg);
+  color:var(--ok);
+  font-size:.82rem;
+  font-weight:800;
+  padding:3px 9px;
+  border-radius:6px;
+}
+.detail-tax{font-size:.76rem;color:var(--mute);width:100%}
+
+/* Interactive Shade Swatches Selector */
+.shade-selector-box{
+  border:1.5px solid var(--line);
+  background:var(--bg);
+  border-radius:12px;
+  padding:14px;
+}
+.shade-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:12px;
+}
+.shade-header-label{font-size:.88rem;font-weight:800}
+.shade-selected-readout{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:.84rem;
+  font-weight:700;
+  color:var(--pink);
+  background:var(--soft-pink);
+  padding:4px 11px;
+  border-radius:99px;
+}
+.swatches-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:9px;
+}
+.swatch-btn{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-align:left;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  transition:all .16s ease;
+}
+.swatch-btn:hover:not(:disabled){
+  border-color:var(--pink);
+  transform:translateY(-1px);
+}
+.swatch-btn.on{
+  border-color:var(--pink);
+  background:var(--soft-pink);
+  box-shadow:0 0 0 2px var(--pink-light);
+}
+.swatch-btn.shade-disabled{
+  opacity:.52;
+  background:var(--bg);
+  border-style:dashed;
+}
+.swatch-circle{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  flex-shrink:0;
+  border:1.5px solid rgba(0,0,0,.22);
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.35),0 2px 5px rgba(0,0,0,.12);
+}
+.swatch-meta{display:flex;flex-direction:column;min-width:0}
+.swatch-name{
+  font-size:.82rem;
+  font-weight:700;
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.swatch-finish{
+  font-size:.7rem;
+  color:var(--mute);
+  font-weight:600;
+}
+.swatch-unavail{
+  font-size:.66rem;
+  font-weight:800;
+  color:#b91c1c;
+  text-transform:uppercase;
+}
+
+/* Quantity + Purchase Actions */
+.detail-buy-row{
+  display:flex;
+  align-items:stretch;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:4px;
+}
+.detail-qty{
+  display:inline-flex;
+  align-items:center;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  background:var(--bg);
+  overflow:hidden;
+}
+.detail-qty button{
+  width:38px;
+  height:44px;
+  background:none;
+  border:0;
+  color:var(--ink);
+  font-size:1.15rem;
+  font-weight:800;
+}
+.detail-qty button:hover{background:var(--soft-pink);color:var(--pink)}
+.detail-qty span{
+  min-width:34px;
+  text-align:center;
+  font-weight:800;
+  font-size:.95rem;
+}
+.detail-add-btn{
+  flex:1;
+  min-width:175px;
+  background:var(--surface);
+  color:var(--pink);
+  border:2px solid var(--pink);
+  border-radius:10px;
+  padding:11px 16px;
+  font-weight:800;
+  font-size:.92rem;
+  transition:all .16s;
+}
+.detail-add-btn:hover:not(:disabled){background:var(--soft-pink)}
+.detail-buy-btn{
+  flex:1;
+  min-width:155px;
+  background:var(--pink);
+  color:#fff;
+  border:2px solid var(--pink);
+  border-radius:10px;
+  padding:11px 16px;
+  font-weight:800;
+  font-size:.92rem;
+  box-shadow:0 6px 16px rgba(252,39,121,.25);
+  transition:all .16s;
+}
+.detail-buy-btn:hover:not(:disabled){background:var(--pink-dark);border-color:var(--pink-dark)}
+
+.detail-sec-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.detail-wish-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--bg);
+  color:var(--ink);
+  border:1.5px solid var(--line);
+  border-radius:9px;
+  padding:9px 14px;
+  font-weight:700;
+  font-size:.84rem;
+}
+.detail-wish-btn.liked{
+  background:var(--soft-pink);
+  color:var(--pink);
+  border-color:var(--pink);
+}
+.wa-ask-link{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  text-decoration:none;
+  background:#e8f9ef;
+  color:#0c6e38;
+  border:1px solid #9be4b9;
+  border-radius:9px;
+  padding:9px 14px;
+  font-weight:800;
+  font-size:.84rem;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .wa-ask-link{
+    background:#133121;
+    color:#5eead4;
+    border-color:#1f5c3b;
+  }
+}
+
+/* Related Products Section */
+.related-section{margin-top:28px}
+.related-section h3{
+  margin:0 0 14px;
+  font-size:1.12rem;
+  font-weight:800;
+}
 
 .empty{
   grid-column:1/-1;
@@ -612,6 +1101,8 @@ footer strong{color:var(--pink)}
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
 }
 
 .bag-item{
@@ -623,7 +1114,7 @@ footer strong{color:var(--pink)}
   border-bottom:1px solid var(--line);
 }
 .bag-item:last-child{border-bottom:0;padding-bottom:0}
-.bag-item-info{display:flex;align-items:center;gap:10px}
+.bag-item-info{display:flex;align-items:center;gap:10px;min-width:0}
 .bag-thumb{
   width:42px;
   height:42px;
@@ -632,8 +1123,31 @@ footer strong{color:var(--pink)}
   place-items:center;
   font-size:1.4rem;
   flex-shrink:0;
+  overflow:hidden;
 }
-.qty-ctrl{display:flex;align-items:center;gap:6px}
+.bag-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.bag-shade-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:.73rem;
+  font-weight:700;
+  color:var(--pink);
+  margin-top:2px;
+}
+.bag-shade-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.22);
+  display:inline-block;
+}
+.qty-ctrl{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .qty-ctrl button{
   width:26px;
   height:26px;
@@ -645,7 +1159,6 @@ footer strong{color:var(--pink)}
 }
 .qty-ctrl span{min-width:20px;text-align:center;font-weight:700;font-size:.9rem}
 
-/* Nykaa Price Details Breakdown */
 .price-line{
   display:flex;
   justify-content:space-between;
@@ -664,7 +1177,6 @@ footer strong{color:var(--pink)}
   color:var(--ink);
 }
 
-/* Payment Method Options */
 .pay-opts{display:grid;gap:8px}
 .pay-opt{
   display:flex;
@@ -711,13 +1223,12 @@ footer strong{color:var(--pink)}
   font-weight:700;
   text-decoration:none;
   border:1px solid var(--pink);
-  background:#fff;
+  background:var(--surface);
   color:var(--pink);
 }
 .chip-action.solid{background:var(--pink);color:#fff}
 .chip-action.wa-ss{background:#25d366;color:#052e16;border-color:#1fb858}
 
-/* Delivery Form */
 .fld{margin-bottom:10px}
 .fld label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px;color:var(--ink)}
 .fld input,.fld textarea{
@@ -762,6 +1273,445 @@ footer strong{color:var(--pink)}
 .confirm-banner.show{display:block}
 .confirm-banner strong{color:var(--ok);display:block;margin-bottom:4px}
 
+/* Discreet Footer Owner Access & Owner Studio Modal / Page */
+.footer-owner-bar{
+  margin-top:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.owner-subtle-btn{
+  background:var(--soft-pink);
+  border:1.5px solid var(--pink);
+  color:var(--pink);
+  font-size:.8rem;
+  font-weight:800;
+  padding:6px 14px;
+  border-radius:99px;
+  transition:color .15s,border-color .15s,background .15s;
+}
+.owner-subtle-btn:hover{
+  color:#fff;
+  border-color:var(--pink-dark);
+  background:var(--pink);
+}
+.owner-subtle-btn.unlocked{
+  color:var(--ok);
+  border-color:var(--ok);
+  background:var(--ok-bg);
+}
+.owner-modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(10,8,12,.72);
+  backdrop-filter:blur(4px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:50;
+}
+.owner-modal-overlay.open{display:flex}
+.owner-modal{
+  width:min(820px,100%);
+  max-height:92vh;
+  background:var(--bg);
+  border:2px solid var(--pink);
+  border-radius:18px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.owner-modal-hdr{
+  background:linear-gradient(120deg,var(--pink-dark),var(--pink));
+  color:#fff;
+  padding:16px 22px;
+  border-bottom:1px solid rgba(255,255,255,.18);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.owner-modal-hdr h2{
+  margin:0;
+  font-size:1.15rem;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#fff;
+}
+.owner-modal-hdr .close-btn{
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.35);
+  color:#fff;
+  width:34px;
+  height:34px;
+  border-radius:9px;
+  font-size:1.3rem;
+  font-weight:700;
+}
+.owner-modal-hdr .close-btn:hover{
+  background:rgba(255,255,255,.3);
+}
+.owner-modal-body{
+  padding:20px 22px 26px;
+  overflow-y:auto;
+  flex:1;
+}
+.d-card{
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+.pin-input-row{
+  display:flex;
+  gap:8px;
+  align-items:stretch;
+}
+.pin-input-row input{
+  flex:1;
+}
+.show-pin-btn{
+  background:var(--soft-pink);
+  color:var(--pink);
+  border:1.5px solid var(--pink);
+  border-radius:8px;
+  padding:0 14px;
+  font-weight:800;
+  font-size:.82rem;
+  white-space:nowrap;
+}
+.show-pin-btn:hover{
+  background:var(--pink);
+  color:#fff;
+}
+.pin-hint-box{
+  background:var(--soft-pink);
+  border:1px solid var(--pink-light);
+  color:var(--ink);
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:.82rem;
+  margin-bottom:12px;
+}
+.custom-prod-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.custom-prod-thumb{
+  width:44px;
+  height:44px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  font-size:1.35rem;
+  overflow:hidden;
+  flex-shrink:0;
+  border:1px solid var(--line);
+}
+.custom-prod-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.owner-grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.owner-grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.owner-select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:.9rem;
+}
+.owner-select:focus{outline:none;border-color:var(--pink);background:var(--surface)}
+.img-preview-box{
+  margin-top:8px;
+  height:140px;
+  border-radius:10px;
+  border:1.5px dashed var(--line);
+  background:var(--surface);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+  color:var(--mute);
+  font-size:.82rem;
+  font-weight:600;
+}
+.img-preview-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.check-inline{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:.86rem;
+  font-weight:700;
+  margin:8px 0 12px;
+  cursor:pointer;
+}
+.check-inline input{accent-color:var(--pink);width:16px;height:16px}
+.custom-prod-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+  font-size:.86rem;
+  flex-wrap:wrap;
+}
+.custom-prod-row:last-child{border-bottom:0;padding-bottom:0}
+.prod-row-btns{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.edit-prod-btn{
+  background:var(--soft-pink);
+  color:var(--pink);
+  border:1px solid var(--pink);
+  border-radius:6px;
+  padding:5px 11px;
+  font-size:.76rem;
+  font-weight:800;
+}
+.edit-prod-btn:hover{background:var(--pink);color:#fff}
+.dup-prod-btn{
+  background:var(--bg);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:5px 10px;
+  font-size:.76rem;
+  font-weight:700;
+}
+.dup-prod-btn:hover{border-color:var(--pink);color:var(--pink)}
+.del-custom-btn{
+  background:#fee2e2;
+  color:#b91c1c;
+  border:1px solid #fca5a5;
+  border-radius:6px;
+  padding:5px 10px;
+  font-size:.76rem;
+  font-weight:800;
+}
+.del-custom-btn:hover{background:#ef4444;color:#fff;border-color:#ef4444}
+.owner-ok-msg{
+  color:var(--ok);
+  font-size:.83rem;
+  font-weight:700;
+  margin-top:6px;
+  min-height:1.1em;
+}
+.edit-editor-card{
+  border:2px solid var(--pink);
+  background:var(--soft-pink);
+}
+.edit-editor-card .fld input,
+.edit-editor-card .fld textarea,
+.edit-editor-card .owner-select{
+  background:var(--surface);
+}
+
+/* Interactive Shade & Color Editor inside Owner Studio */
+.shade-editor-panel{
+  border:1.5px solid var(--line);
+  background:var(--bg);
+  border-radius:12px;
+  padding:12px;
+  margin:10px 0 12px;
+}
+.edit-editor-card .shade-editor-panel{
+  background:var(--surface);
+}
+.shade-editor-hdr{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:8px;
+}
+.shade-editor-title{
+  font-size:.84rem;
+  font-weight:800;
+  color:var(--ink);
+}
+.shade-presets-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.shade-presets-label{
+  font-size:.72rem;
+  font-weight:700;
+  color:var(--mute);
+}
+.preset-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 8px;
+  border-radius:99px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:.72rem;
+  font-weight:700;
+}
+.preset-chip:hover{border-color:var(--pink);color:var(--pink)}
+.preset-dot{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.22);
+}
+.shade-add-bar{
+  display:grid;
+  grid-template-columns:1.25fr 1.15fr auto auto auto;
+  gap:6px;
+  align-items:center;
+  margin-bottom:10px;
+}
+.shade-add-bar input[type="text"]{
+  padding:7px 9px;
+  border-radius:7px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:.8rem;
+}
+.shade-color-picker{
+  width:38px;
+  height:34px;
+  padding:2px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--surface);
+  cursor:pointer;
+}
+.shade-hex-input{
+  width:82px;
+  padding:7px 7px;
+  border-radius:7px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:.78rem;
+  font-weight:700;
+  font-family:monospace;
+}
+.shade-add-btn{
+  background:var(--pink);
+  color:#fff;
+  border:0;
+  border-radius:7px;
+  padding:7px 11px;
+  font-size:.78rem;
+  font-weight:800;
+  white-space:nowrap;
+}
+.shade-items-list{
+  display:grid;
+  gap:7px;
+  max-height:240px;
+  overflow-y:auto;
+}
+.shade-item-row{
+  display:grid;
+  grid-template-columns:34px 1fr 1fr 78px auto auto;
+  gap:6px;
+  align-items:center;
+  padding:6px 8px;
+  border-radius:9px;
+  border:1px solid var(--line);
+  background:var(--surface);
+}
+.shade-item-row.is-disabled{
+  opacity:.62;
+  background:var(--bg);
+}
+.shade-item-row input[type="text"]{
+  padding:5px 8px;
+  border-radius:6px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:.78rem;
+  min-width:0;
+}
+.shade-item-row input[type="color"]{
+  width:32px;
+  height:30px;
+  padding:1px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:transparent;
+  cursor:pointer;
+}
+.shade-toggle-btn{
+  padding:5px 8px;
+  border-radius:6px;
+  border:1px solid var(--line);
+  font-size:.72rem;
+  font-weight:800;
+  background:var(--ok-bg);
+  color:var(--ok);
+}
+.shade-toggle-btn.off{
+  background:#fee2e2;
+  color:#b91c1c;
+  border-color:#fca5a5;
+}
+.shade-rm-btn{
+  padding:5px 7px;
+  border-radius:6px;
+  border:1px solid #fca5a5;
+  background:#fee2e2;
+  color:#b91c1c;
+  font-size:.72rem;
+  font-weight:800;
+}
+@media(max-width:680px){
+  .shade-add-bar{grid-template-columns:1fr 1fr auto auto auto}
+  .shade-item-row{grid-template-columns:32px 1fr 1fr;gap:5px}
+  .shade-item-row .shade-row-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:6px}
+}
+@media(max-width:600px){
+  .owner-grid-2,.owner-grid-3{grid-template-columns:1fr}
+}
+
+@media(max-width:880px){
+  .detail-panel{grid-template-columns:1fr;padding:18px;gap:20px}
+  .detail-stage{height:280px}
+}
 @media(max-width:760px){
   .hdr-top{flex-wrap:wrap;gap:10px}
   .search-wrap{order:3;flex-basis:100%}
@@ -771,6 +1721,7 @@ footer strong{color:var(--pink)}
   .grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
   .pic-box{height:150px}
   .card-actions{grid-template-columns:1fr}
+  .swatches-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -795,6 +1746,9 @@ footer strong{color:var(--pink)}
     </div>
 
     <div class="hdr-actions">
+      <button type="button" class="owner-hdr-btn" id="hdrOwnerBtn" title="Open Owner Studio">
+        🔐 <span id="hdrOwnerLabel">Owner Studio</span>
+      </button>
       <button type="button" class="wish-btn" id="wishFilterBtn" title="View Wishlist">
         ♥ <span id="wc">0</span>
       </button>
@@ -808,62 +1762,397 @@ footer strong{color:var(--pink)}
 </header>
 
 <div class="wrap">
-  <!-- Nykaa-Inspired Hero Banner -->
-  <section class="hero-banner">
-    <div class="hero-copy">
-      <span class="hero-pill">The Pink Beauty Edit</span>
-      <h1>Up to 35% Off on Bestsellers &amp; Bridal Glam</h1>
-      <p>100% authentic makeup, skincare &amp; luxury fragrances in Jammu. Pick your favourites, pay via UPI or COD, and send your order &amp; payment screenshot on WhatsApp (+91 9797787911).</p>
-      <div class="hero-ctas">
-        <button type="button" class="btn-pink" id="ctaBestsellers">Shop Bestsellers</button>
-        <button type="button" class="btn-white" id="ctaBridal">Bridal Trousseau</button>
+  <!-- STOREFRONT CATALOG VIEW -->
+  <div class="store-view" id="storeView">
+    <!-- Nykaa-Inspired Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-copy">
+        <span class="hero-pill">The Pink Beauty Edit</span>
+        <h1>Up to 35% Off on Bestsellers &amp; Bridal Glam</h1>
+        <p>100% authentic makeup, skincare &amp; luxury fragrances in Jammu. Click any product to explore all shades, pay via UPI or COD, and send your order &amp; payment screenshot on WhatsApp (+91 9797787911).</p>
+        <div class="hero-ctas">
+          <button type="button" class="btn-pink" id="ctaBestsellers">Shop Bestsellers</button>
+          <button type="button" class="btn-white" id="ctaBridal">Bridal Trousseau</button>
+        </div>
       </div>
-    </div>
-    <div class="hero-cards">
-      <div class="offer-card">
-        <strong>FLAT 30%</strong>
-        <span>Lip &amp; Eye Icons</span>
+      <div class="hero-cards">
+        <div class="offer-card">
+          <strong>FLAT 30%</strong>
+          <span>Lip &amp; Eye Icons</span>
+        </div>
+        <div class="offer-card">
+          <strong>FREE SHIP</strong>
+          <span>Jammu &amp; Pan-India</span>
+        </div>
+        <div class="offer-card">
+          <strong>1-TAP</strong>
+          <span>WhatsApp Confirm</span>
+        </div>
       </div>
-      <div class="offer-card">
-        <strong>FREE SHIP</strong>
-        <span>Jammu &amp; Pan-India</span>
-      </div>
-      <div class="offer-card">
-        <strong>1-TAP</strong>
-        <span>WhatsApp Confirm</span>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Circular Category Bubbles -->
-  <section class="bubbles-section">
-    <div class="sec-title">
-      <span>Shop By Category</span>
-    </div>
-    <div class="bubbles" id="catBubbles"></div>
-  </section>
+    <!-- Circular Category Bubbles -->
+    <section class="bubbles-section">
+      <div class="sec-title">
+        <span>Shop By Category</span>
+      </div>
+      <div class="bubbles" id="catBubbles"></div>
+    </section>
 
-  <!-- Sort & Count Toolbar -->
-  <div class="toolbar">
-    <div class="count-txt" id="prodCount">Showing <b>20</b> beauty products</div>
-    <div class="sort-box">
-      <label for="sortSel">Sort By:</label>
-      <select id="sortSel">
-        <option value="featured">Featured</option>
-        <option value="rating">Top Rated ★</option>
-        <option value="low">Price: Low to High</option>
-        <option value="high">Price: High to Low</option>
-      </select>
+    <!-- Sort & Count Toolbar -->
+    <div class="toolbar">
+      <div class="count-txt" id="prodCount">Showing <b>20</b> beauty products</div>
+      <div class="sort-box">
+        <label for="sortSel">Sort By:</label>
+        <select id="sortSel">
+          <option value="featured">Featured</option>
+          <option value="rating">Top Rated ★</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
     </div>
+
+    <!-- Product Grid -->
+    <main class="grid" id="grid"></main>
   </div>
 
-  <!-- Product Grid -->
-  <main class="grid" id="grid"></main>
+  <!-- DEDICATED PRODUCT DETAIL & SHADE SELECTOR PAGE (#product-<id>) -->
+  <section class="detail-view" id="detailView" aria-label="Product Details and Shade Selector">
+    <div class="detail-topbar">
+      <button type="button" class="back-btn" id="backToStoreBtn">← Back to Store</button>
+      <div class="breadcrumb" id="detailBreadcrumb"></div>
+    </div>
+
+    <div class="detail-panel" id="detailPanel"></div>
+
+    <div class="related-section">
+      <h3>You May Also Like</h3>
+      <div class="grid" id="relatedGrid"></div>
+    </div>
+  </section>
 </div>
 
 <footer>
   <strong>ADITYA COSMETIC</strong> · Jammu · 100% Authentic Beauty Products · WhatsApp Orders &amp; Payment Screenshots: <strong>+91 9797787911</strong>
+  <div class="footer-owner-bar">
+    <button type="button" class="owner-subtle-btn" id="ownerStudioBtn">🔐 Owner Studio</button>
+    <button type="button" class="owner-subtle-btn" id="lockOwnerBtn" style="display:none">Lock Owner Mode</button>
+  </div>
 </footer>
+
+<!-- Private Owner Login & Studio Modal (Single Owner Studio Experience) -->
+<div class="owner-modal-overlay" id="ownerModalOverlay" aria-hidden="true">
+  <div class="owner-modal" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
+    <div class="owner-modal-hdr">
+      <h2 id="ownerModalTitle">🔐 Aditya Cosmetic · Owner Studio</h2>
+      <button type="button" class="close-btn" id="closeOwnerModalBtn" aria-label="Close Owner Studio">×</button>
+    </div>
+
+    <div class="owner-modal-body">
+      <!-- PIN Gate View -->
+      <div class="d-card" id="ownerLoginBox" style="margin-bottom:0">
+        <div class="d-card-title"><span>Store Owner Authentication</span></div>
+        <div class="pin-hint-box">
+          <strong>Owner PIN:</strong> Enter your PIN (default <code>2026</code>) to unlock adding products with photos, editing existing products, managing shades/colors, and disabling items.
+        </div>
+        <div class="fld">
+          <label for="ownerPinInput">Owner PIN / Passcode *</label>
+          <div class="pin-input-row">
+            <input id="ownerPinInput" type="password" placeholder="Enter owner PIN (e.g. 2026)" autocomplete="off">
+            <button type="button" class="show-pin-btn" id="togglePinVisBtn">Show PIN</button>
+          </div>
+        </div>
+        <div class="err-msg" id="ownerLoginErr"></div>
+        <button type="button" class="btn-pink" id="ownerLoginBtn" style="width:100%;padding:12px 20px;font-size:.96rem">🔓 Unlock Owner Studio</button>
+      </div>
+
+      <!-- Unlocked Studio View -->
+      <div id="ownerStudioPanel" style="display:none">
+        <!-- Edit Existing Product Card -->
+        <div class="d-card edit-editor-card" id="editProdCard" style="display:none">
+          <div class="d-card-title">
+            <span>✏️ Edit Product: <span id="editTargetName"></span></span>
+            <button type="button" class="btn-white" id="cancelEditProdBtn" style="padding:5px 11px;font-size:.78rem">Cancel Edit</button>
+          </div>
+
+          <div class="fld">
+            <label for="epName">Product Name *</label>
+            <input id="epName" placeholder="Product name">
+          </div>
+
+          <div class="owner-grid-2">
+            <div class="fld">
+              <label for="epCat">Category *</label>
+              <select id="epCat" class="owner-select">
+                <option value="Lips">Lips</option>
+                <option value="Face">Face</option>
+                <option value="Eyes">Eyes</option>
+                <option value="Skincare">Skincare</option>
+                <option value="Hair">Hair</option>
+                <option value="Nails">Nails</option>
+                <option value="Fragrance">Fragrance</option>
+                <option value="Bridal">Bridal</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="epNav">Nav Group *</label>
+              <select id="epNav" class="owner-select">
+                <option value="Makeup">Makeup</option>
+                <option value="Skin">Skin</option>
+                <option value="Hair">Hair</option>
+                <option value="Fragrance">Fragrance</option>
+                <option value="Bridal & Luxe">Bridal &amp; Luxe</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="owner-grid-3">
+            <div class="fld">
+              <label for="epPrice">Selling Price (₹) *</label>
+              <input id="epPrice" type="number" min="1">
+            </div>
+            <div class="fld">
+              <label for="epMrp">MRP (₹) *</label>
+              <input id="epMrp" type="number" min="1">
+            </div>
+            <div class="fld">
+              <label for="epOfferLabel">Custom Offer Label</label>
+              <input id="epOfferLabel" placeholder="e.g. Festive Deal / Buy 1 Get 1">
+            </div>
+          </div>
+
+          <div class="owner-grid-3">
+            <div class="fld">
+              <label for="epStockStatus">Stock / Availability</label>
+              <select id="epStockStatus" class="owner-select">
+                <option value="in_stock">In Stock</option>
+                <option value="low_stock">Low Stock (Few Left)</option>
+                <option value="out_of_stock">Disabled / Out of Stock</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="epBadgeStyle">Badge / Tag Style</label>
+              <select id="epBadgeStyle" class="owner-select">
+                <option value="auto">Auto (Bestseller / Offer)</option>
+                <option value="bestseller">Bestseller</option>
+                <option value="new">New Arrival</option>
+                <option value="offer">Featured Offer</option>
+                <option value="bridal">Bridal Pick</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="epShadeTag">Shade / Variant Summary</label>
+              <input id="epShadeTag" placeholder="e.g. 6 Shades / 30ml">
+            </div>
+          </div>
+
+          <div class="owner-grid-2">
+            <div class="fld">
+              <label for="epRating">Rating (1–5)</label>
+              <input id="epRating" type="number" step="0.1" min="1" max="5">
+            </div>
+            <div class="fld">
+              <label for="epReviews">Review Count</label>
+              <input id="epReviews" type="number" min="0">
+            </div>
+          </div>
+
+          <!-- Interactive Shade & Color Editor (Edit Product) -->
+          <div class="shade-editor-panel" id="epShadeEditor"></div>
+
+          <div class="fld">
+            <label for="epDesc">Short Description *</label>
+            <textarea id="epDesc" rows="2"></textarea>
+          </div>
+
+          <div class="fld">
+            <label for="epImgFile">Replace Photo From Device</label>
+            <input id="epImgFile" type="file" accept="image/*">
+          </div>
+
+          <div class="fld">
+            <label for="epImgUrl">Or Paste Photo URL</label>
+            <input id="epImgUrl" type="url" placeholder="https://example.com/product-image.jpg">
+          </div>
+
+          <div class="img-preview-box" id="epImgPreviewBox">
+            <span>Current Image Preview</span>
+          </div>
+
+          <div class="owner-grid-2" style="margin-top:8px">
+            <label class="check-inline" style="margin:0">
+              <input type="checkbox" id="epBest"> Mark as Bestseller
+            </label>
+            <label class="check-inline" style="margin:0;color:#b91c1c">
+              <input type="checkbox" id="epDisabled"> Disable Product / Hide From Shoppers
+            </label>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:flex-end;margin:8px 0 10px">
+            <button type="button" class="btn-white" id="clearEpPhotoBtn" style="padding:5px 10px;font-size:.76rem">Use Category Emoji Instead of Photo</button>
+          </div>
+
+          <div class="err-msg" id="epErrMsg"></div>
+          <div class="owner-ok-msg" id="epOkMsg"></div>
+          <button type="button" class="btn-pink" id="saveEditProdBtn" style="width:100%">💾 Save Changes to Product</button>
+        </div>
+
+        <!-- Add New Product Card -->
+        <div class="d-card">
+          <div class="d-card-title">
+            <span>Add New Product With Photo &amp; Shades</span>
+            <button type="button" class="owner-subtle-btn unlocked" id="studioLockBtn">🔓 Unlocked · Lock</button>
+          </div>
+
+          <div class="fld">
+            <label for="npName">Product Name *</label>
+            <input id="npName" placeholder="e.g. Velvet Rose Lip Crayon">
+          </div>
+
+          <div class="owner-grid-2">
+            <div class="fld">
+              <label for="npCat">Category *</label>
+              <select id="npCat" class="owner-select">
+                <option value="Lips">Lips</option>
+                <option value="Face">Face</option>
+                <option value="Eyes">Eyes</option>
+                <option value="Skincare">Skincare</option>
+                <option value="Hair">Hair</option>
+                <option value="Nails">Nails</option>
+                <option value="Fragrance">Fragrance</option>
+                <option value="Bridal">Bridal</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="npNav">Nav Group *</label>
+              <select id="npNav" class="owner-select">
+                <option value="Makeup">Makeup</option>
+                <option value="Skin">Skin</option>
+                <option value="Hair">Hair</option>
+                <option value="Fragrance">Fragrance</option>
+                <option value="Bridal & Luxe">Bridal &amp; Luxe</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="owner-grid-3">
+            <div class="fld">
+              <label for="npPrice">Selling Price (₹) *</label>
+              <input id="npPrice" type="number" min="1" placeholder="e.g. 399">
+            </div>
+            <div class="fld">
+              <label for="npMrp">MRP (₹) *</label>
+              <input id="npMrp" type="number" min="1" placeholder="e.g. 549">
+            </div>
+            <div class="fld">
+              <label for="npOfferLabel">Custom Offer Label</label>
+              <input id="npOfferLabel" placeholder="e.g. Launch Offer / Combo">
+            </div>
+          </div>
+
+          <div class="owner-grid-3">
+            <div class="fld">
+              <label for="npStockStatus">Stock / Availability</label>
+              <select id="npStockStatus" class="owner-select">
+                <option value="in_stock">In Stock</option>
+                <option value="low_stock">Low Stock (Few Left)</option>
+                <option value="out_of_stock">Disabled / Out of Stock</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="npBadgeStyle">Badge / Tag Style</label>
+              <select id="npBadgeStyle" class="owner-select">
+                <option value="auto">Auto (Bestseller / Offer)</option>
+                <option value="bestseller">Bestseller</option>
+                <option value="new">New Arrival</option>
+                <option value="offer">Featured Offer</option>
+                <option value="bridal">Bridal Pick</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="npShadeTag">Shade / Variant Summary</label>
+              <input id="npShadeTag" placeholder="e.g. 6 Shades / 30ml">
+            </div>
+          </div>
+
+          <div class="owner-grid-2">
+            <div class="fld">
+              <label for="npRating">Rating (1–5)</label>
+              <input id="npRating" type="number" step="0.1" min="1" max="5" value="4.7">
+            </div>
+            <div class="fld">
+              <label for="npReviews">Review Count</label>
+              <input id="npReviews" type="number" min="0" value="120">
+            </div>
+          </div>
+
+          <!-- Interactive Shade & Color Editor (Add Product) -->
+          <div class="shade-editor-panel" id="npShadeEditor"></div>
+
+          <div class="fld">
+            <label for="npDesc">Short Description *</label>
+            <textarea id="npDesc" rows="2" placeholder="Describe texture, finish, or key ingredients..."></textarea>
+          </div>
+
+          <div class="fld">
+            <label for="npImgFile">Upload Product Image From Device</label>
+            <input id="npImgFile" type="file" accept="image/*">
+          </div>
+
+          <div class="fld">
+            <label for="npImgUrl">Or Paste Product Image URL</label>
+            <input id="npImgUrl" type="url" placeholder="https://example.com/product-image.jpg">
+          </div>
+
+          <div class="img-preview-box" id="npImgPreviewBox">
+            <span>Live Image Preview (Upload file or paste URL)</span>
+          </div>
+
+          <div class="owner-grid-2" style="margin-top:8px">
+            <label class="check-inline" style="margin:0">
+              <input type="checkbox" id="npBest"> Mark as Bestseller
+            </label>
+            <label class="check-inline" style="margin:0;color:#b91c1c">
+              <input type="checkbox" id="npDisabled"> Disable Product Initially
+            </label>
+          </div>
+
+          <div class="err-msg" id="npErrMsg" style="margin-top:10px"></div>
+          <div class="owner-ok-msg" id="npOkMsg"></div>
+          <button type="button" class="btn-pink" id="saveNewProdBtn" style="width:100%;margin-top:6px">+ Save Product to Storefront</button>
+        </div>
+
+        <!-- Edit, Duplicate, Disable or Delete Store Products -->
+        <div class="d-card">
+          <div class="d-card-title">
+            <span>Edit or Manage All Products (<span id="allProdCount">0</span> · Custom: <span id="customProdCount">0</span> · Disabled: <span id="disabledProdCount">0</span>)</span>
+            <button type="button" class="btn-white" id="resetOverridesBtn" style="padding:4px 10px;font-size:.74rem">Reset Built-In Edits</button>
+          </div>
+          <div class="fld" style="margin-bottom:8px">
+            <input id="mgrSearchInput" type="search" placeholder="Filter products to edit by name, category, or status...">
+          </div>
+          <div id="allProdList"></div>
+        </div>
+
+        <!-- Change Owner PIN -->
+        <div class="d-card" style="margin-bottom:0">
+          <div class="d-card-title"><span>Change Owner PIN</span></div>
+          <div class="owner-grid-2" style="align-items:end">
+            <div class="fld" style="margin-bottom:0">
+              <label for="newOwnerPin">New Owner PIN (min 4 chars)</label>
+              <input id="newOwnerPin" type="password" placeholder="Enter new PIN">
+            </div>
+            <button type="button" class="btn-white" id="updatePinBtn" style="padding:10px 14px">Update PIN</button>
+          </div>
+          <div class="owner-ok-msg" id="pinOkMsg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Slide-Over Bag, Payment & WhatsApp Drawer -->
 <div class="overlay" id="overlay">
@@ -944,32 +2233,314 @@ const SHOP = {
   upiId: "9797787911@upi",        // UPI ID (update if your UPI handle differs)
   upiName: "Aditya Cosmetic",     // Payee display name
   bank: "A/C Name: Aditya Cosmetic | UPI/PhonePe/GPay: 9797787911",
-  cod: 30                         // Extra Cash on Delivery charge in ₹ (set 0 for free COD)
+  cod: 30,                        // Extra Cash on Delivery charge in ₹ (set 0 for free COD)
+  defaultPin: "2026"              // Default Owner Studio PIN (changeable after login)
+};
+
+const CATEGORY_EMOJI = {
+  Lips: "💄",
+  Face: "🌸",
+  Eyes: "👁️",
+  Skincare: "🍊",
+  Hair: "💧",
+  Nails: "💅",
+  Fragrance: "🌹",
+  Bridal: "👑"
+};
+
+const CATEGORY_BG = {
+  Lips: "#ffe3ec",
+  Face: "#f9ebde",
+  Eyes: "#ece7f2",
+  Skincare: "#fff0d9",
+  Hair: "#faeed9",
+  Nails: "#ffe0ec",
+  Fragrance: "#ffe3ed",
+  Bridal: "#ffe3ee"
+};
+
+const SWATCH_PALETTE = ["#c81d4e", "#e56b8f", "#7c2248", "#c9826b", "#e8534a", "#9c633b"];
+
+const COLOR_PRESETS = [
+  { name: "Ruby Velvet", hex: "#b91c3c", finish: "Matte · Red" },
+  { name: "Rose Petal", hex: "#e56b8f", finish: "Satin · Pink" },
+  { name: "Berry Plum", hex: "#7c2248", finish: "Velvet · Plum" },
+  { name: "Peach Nude", hex: "#d98a6c", finish: "Cream · Nude" },
+  { name: "Golden Honey", hex: "#c88a55", finish: "Natural · Warm" },
+  { name: "Obsidian Black", hex: "#1c1922", finish: "Waterproof" }
+];
+
+// ====== SHADE CATALOGS BY CATEGORY / PRODUCT ======
+const SHADE_SETS = {
+  Lips: [
+    { name: "Ruby Velvet",   finish: "Matte · Neutral Red",  hex: "#b91c3c", bg: "#ffe0e8" },
+    { name: "Rose Petal",    finish: "Cream · Soft Pink",    hex: "#e56b8f", bg: "#ffe6ef" },
+    { name: "Berry Crush",   finish: "Velvet · Deep Plum",   hex: "#7c2248", bg: "#f4dfea" },
+    { name: "Warm Nude",     finish: "Satin · Peach Nude",   hex: "#c9826b", bg: "#fae8e0" },
+    { name: "Coral Flame",   finish: "Matte · Bright Coral", hex: "#e8534a", bg: "#ffe4e0" },
+    { name: "Wine Siren",    finish: "Velvet · Rich Merlot", hex: "#5c162e", bg: "#f2dce4" }
+  ],
+  Face: [
+    { name: "110 Porcelain", finish: "Fair · Cool Undertone",   hex: "#f3d5be", bg: "#fdf0e6" },
+    { name: "215 Warm Ivory",  finish: "Light · Warm Undertone",  hex: "#e7be9c", bg: "#fae9da" },
+    { name: "230 Soft Beige",  finish: "Medium · Neutral Tone",   hex: "#d5a27e", bg: "#f7e7da" },
+    { name: "310 Golden Honey",finish: "Tan · Golden Undertone",  hex: "#bc825b", bg: "#f4e1d2" },
+    { name: "340 Rich Mocha",  finish: "Deep · Warm Undertone",   hex: "#8b5638", bg: "#ead6c8" }
+  ],
+  Eyes: [
+    { name: "Obsidian Noir", finish: "Jet Black · Waterproof",  hex: "#1c1922", bg: "#e8e4f0" },
+    { name: "Champagne Glow",finish: "Shimmer · Pearl Gold",    hex: "#e5c38b", bg: "#fbf0db" },
+    { name: "Smoky Plum",    finish: "Matte · Dusky Mauve",     hex: "#6e4768", bg: "#efe2ed" },
+    { name: "Bronze Goddess",finish: "Metallic · Warm Bronze",  hex: "#9c633b", bg: "#f5e6da" },
+    { name: "Midnight Teal", finish: "Satin · Deep Peacock",    hex: "#1f5f6b", bg: "#dff0f2" }
+  ],
+  Skincare: [
+    { name: "Radiance Boost",finish: "Lightweight · All Skin",  hex: "#f6ad42", bg: "#fff1d6" },
+    { name: "Dewy Aqua",     finish: "Hydrating · Normal/Dry",  hex: "#67b7d1", bg: "#e2f3f8" },
+    { name: "Botanical Calm",finish: "Soothing · Sensitive",    hex: "#68b07b", bg: "#e3f5e8" },
+    { name: "Golden Glow",   finish: "Nourishing · Bridal Prep",hex: "#e3b24b", bg: "#fdf0ce" }
+  ],
+  Hair: [
+    { name: "Moroccan Silk", finish: "Frizz-Free · All Hair",   hex: "#d49b4b", bg: "#faeed9" },
+    { name: "Keratin Gloss", finish: "Smoothing · Dry Hair",    hex: "#9e6b43", bg: "#f2e4d8" },
+    { name: "Herbal Root",   finish: "Strengthening · Scalp",   hex: "#598c5c", bg: "#e3f2e4" }
+  ],
+  Nails: [
+    { name: "Cotton Candy",  finish: "High-Gloss · Pastel Pink",hex: "#f48fb1", bg: "#ffe5ef" },
+    { name: "Cherry Bomb",   finish: "Gel Shine · Classic Red", hex: "#c62828", bg: "#ffe2e2" },
+    { name: "Nude Blush",    finish: "Sheer · Everyday Chic",   hex: "#deb09f", bg: "#faebe4" },
+    { name: "Lilac Mist",    finish: "Cream · Soft Lavender",   hex: "#b39ddb", bg: "#eee8fa" }
+  ],
+  Fragrance: [
+    { name: "Damask Rose",   finish: "Floral · Romantic Mist",  hex: "#e05a87", bg: "#ffe3ed" },
+    { name: "Royal Oud",     finish: "Woody · Evening Luxury",  hex: "#6d3247", bg: "#f4e1e8" },
+    { name: "Vanilla Amber", finish: "Warm · Sweet Gourmand",   hex: "#d4945a", bg: "#faecde" },
+    { name: "Fresh Neroli",  finish: "Citrus · Daytime Crisp",  hex: "#8cc269", bg: "#ebf6e3" }
+  ],
+  Bridal: [
+    { name: "Maharani Red",  finish: "Bridal Edit · Velvet Red",hex: "#a81836", bg: "#ffe0e7" },
+    { name: "Royal Peach",   finish: "Mehendi Edit · Warm Glow",hex: "#e88a68", bg: "#ffe8de" },
+    { name: "24K Gold Edit", finish: "Reception · Champagne",   hex: "#dfb04b", bg: "#fdf0cf" },
+    { name: "Mauve Trousseau",finish: "Sangeet · Dusty Rose",   hex: "#9e5c78", bg: "#f4e3ea" }
+  ]
 };
 
 // ====== 20 CURATED NYKAA-STYLE BEAUTY PRODUCTS ======
 const PRODUCTS = [
-  {id:1,  n:"Matte Lipstick",            c:"Lips",      nav:"Makeup",    p:349,  mrp:499,  r:4.6, rev:412, tag:"12 Shades",          e:"💄", bg:"#ffe3ec", best:true,  d:"Velvet transfer-proof matte colour"},
-  {id:2,  n:"Glossy Lip Tint",           c:"Lips",      nav:"Makeup",    p:199,  mrp:275,  r:4.4, rev:289, tag:"Hydrating Shine",    e:"💋", bg:"#ffe8e5", best:false, d:"Juicy non-sticky tinted lip gloss"},
-  {id:3,  n:"Lip Balm SPF 15",           c:"Lips",      nav:"Makeup",    p:129,  mrp:160,  r:4.5, rev:530, tag:"Strawberry 5g",      e:"🍓", bg:"#ffeaef", best:false, d:"24-hour moisture with sun protection"},
-  {id:4,  n:"Liquid Foundation",         c:"Face",      nav:"Makeup",    p:599,  mrp:799,  r:4.7, rev:620, tag:"Medium Coverage 30ml",e:"🧴",bg:"#f9ebde", best:true,  d:"Weightless breathable skin finish"},
-  {id:5,  n:"Compact Powder",            c:"Face",      nav:"Makeup",    p:299,  mrp:399,  r:4.3, rev:198, tag:"Oil Control",        e:"🪞", bg:"#f7e6d9", best:false, d:"12-hour shine-free matte compact"},
-  {id:6,  n:"Blush Palette",             c:"Face",      nav:"Makeup",    p:449,  mrp:599,  r:4.6, rev:310, tag:"4 Soft Shades",      e:"🌸", bg:"#ffe2eb", best:true,  d:"Silky buildable rose & peach flush"},
-  {id:7,  n:"Kajal Pencil",              c:"Eyes",      nav:"Makeup",    p:149,  mrp:199,  r:4.8, rev:890, tag:"Smudge-Proof Black", e:"✏️", bg:"#ece7f2", best:true,  d:"24-hr waterproof intense jet black"},
-  {id:8,  n:"Waterproof Mascara",        c:"Eyes",      nav:"Makeup",    p:329,  mrp:449,  r:4.5, rev:345, tag:"Volume & Length",    e:"👁️", bg:"#e4e9f7", best:false, d:"Clump-free dramatic lash lift"},
-  {id:9,  n:"Eyeshadow Palette",         c:"Eyes",      nav:"Makeup",    p:549,  mrp:749,  r:4.7, rev:470, tag:"12 Nude & Glam Shades",e:"🎨",bg:"#f3e4f7", best:true,  d:"High-pigment mattes & foil shimmers"},
-  {id:10, n:"Vitamin C Serum",           c:"Skincare",  nav:"Skin",      p:699,  mrp:899,  r:4.8, rev:740, tag:"10% Vit C • 30ml",   e:"🍊", bg:"#fff0d9", best:true,  d:"Fades dark spots & boosts radiance"},
-  {id:11, n:"Aloe Face Wash",            c:"Skincare",  nav:"Skin",      p:219,  mrp:279,  r:4.4, rev:380, tag:"Gentle Cleanser",    e:"🌿", bg:"#e3f5e6", best:false, d:"Soap-free soothing daily gel wash"},
-  {id:12, n:"Moisturiser SPF 30",        c:"Skincare",  nav:"Skin",      p:399,  mrp:499,  r:4.6, rev:510, tag:"Non-Greasy 50g",     e:"☀️", bg:"#fff5d6", best:false, d:"Hyaluronic hydration + UVA/UVB shield"},
-  {id:13, n:"Argan Hair Oil",            c:"Hair",      nav:"Hair",      p:379,  mrp:499,  r:4.5, rev:295, tag:"Frizz Control 100ml",e:"💧", bg:"#faeed9", best:false, d:"Moroccan argan shine & split-end care"},
-  {id:14, n:"Nail Polish Set",           c:"Nails",     nav:"Makeup",    p:259,  mrp:349,  r:4.3, rev:215, tag:"6 Glossy Colours",   e:"💅", bg:"#ffe0ec", best:false, d:"Chip-resistant salon gel finish"},
-  {id:15, n:"Perfume Mist",              c:"Fragrance", nav:"Fragrance", p:499,  mrp:699,  r:4.7, rev:410, tag:"Rose & Musk 100ml",  e:"🌹", bg:"#ffe3ed", best:true,  d:"Fresh floral mist that lingers all day"},
-  {id:16, n:"24K Rose Gold Elixir",      c:"Skincare",  nav:"Skin",      p:899,  mrp:1199, r:4.9, rev:185, tag:"Bridal Glow Oil 30ml",e:"✨",bg:"#fdf0dc", best:true,  d:"Infused with 24K gold flakes & rosehip"},
-  {id:17, n:"Saffron Night Cream",       c:"Skincare",  nav:"Skin",      p:649,  mrp:849,  r:4.6, rev:260, tag:"Kashmiri Kesar 50g", e:"🏺", bg:"#fce8dc", best:false, d:"Overnight skin brightening & repair"},
-  {id:18, n:"Velvet Oud Eau de Parfum",  c:"Fragrance", nav:"Fragrance", p:999,  mrp:1399, r:4.8, rev:320, tag:"Long-Lasting 50ml",  e:"🥀", bg:"#f5e3ea", best:true,  d:"Rich Arabian oud, amber & damask rose"},
-  {id:19, n:"Keratin Hair Masque",       c:"Hair",      nav:"Hair",      p:529,  mrp:699,  r:4.5, rev:230, tag:"Deep Spa Repair 200g",e:"🥥",bg:"#f4ece1", best:false, d:"Restores silky smoothness in 10 mins"},
-  {id:20, n:"Royal Bridal Trousseau",    c:"Bridal",    nav:"Bridal & Luxe",p:1899,mrp:2599,r:4.9, rev:142, tag:"7-Piece Complete Kit",e:"👑",bg:"#ffe3ee", best:true,  d:"Complete wedding vanity box with pouch"}
+  {id:1,  n:"Matte Lipstick",            c:"Lips",      nav:"Makeup",    p:349,  mrp:499,  r:4.6, rev:412, tag:"12 Shades",          e:"💄", bg:"#ffe3ec", best:true,  d:"Velvet transfer-proof matte colour with jojoba conditioning comfort."},
+  {id:2,  n:"Glossy Lip Tint",           c:"Lips",      nav:"Makeup",    p:199,  mrp:275,  r:4.4, rev:289, tag:"Hydrating Shine",    e:"💋", bg:"#ffe8e5", best:false, d:"Juicy non-sticky tinted lip gloss that leaves a soft stain."},
+  {id:3,  n:"Lip Balm SPF 15",           c:"Lips",      nav:"Makeup",    p:129,  mrp:160,  r:4.5, rev:530, tag:"Strawberry 5g",      e:"🍓", bg:"#ffeaef", best:false, d:"24-hour moisture with sun protection and subtle fruity tint."},
+  {id:4,  n:"Liquid Foundation",         c:"Face",      nav:"Makeup",    p:599,  mrp:799,  r:4.7, rev:620, tag:"Medium Coverage 30ml",e:"🧴",bg:"#f9ebde", best:true,  d:"Weightless breathable skin finish engineered for Indian skin tones."},
+  {id:5,  n:"Compact Powder",            c:"Face",      nav:"Makeup",    p:299,  mrp:399,  r:4.3, rev:198, tag:"Oil Control",        e:"🪞", bg:"#f7e6d9", best:false, d:"12-hour shine-free matte compact that blurs pores smoothly."},
+  {id:6,  n:"Blush Palette",             c:"Face",      nav:"Makeup",    p:449,  mrp:599,  r:4.6, rev:310, tag:"4 Soft Shades",      e:"🌸", bg:"#ffe2eb", best:true,  d:"Silky buildable rose & peach flush for natural daytime radiance."},
+  {id:7,  n:"Kajal Pencil",              c:"Eyes",      nav:"Makeup",    p:149,  mrp:199,  r:4.8, rev:890, tag:"Smudge-Proof Black", e:"✏️", bg:"#ece7f2", best:true,  d:"24-hr waterproof intense pigment with smooth one-stroke glide."},
+  {id:8,  n:"Waterproof Mascara",        c:"Eyes",      nav:"Makeup",    p:329,  mrp:449,  r:4.5, rev:345, tag:"Volume & Length",    e:"👁️", bg:"#e4e9f7", best:false, d:"Clump-free dramatic lash lift that resists humidity and tears."},
+  {id:9,  n:"Eyeshadow Palette",         c:"Eyes",      nav:"Makeup",    p:549,  mrp:749,  r:4.7, rev:470, tag:"12 Nude & Glam Shades",e:"🎨",bg:"#f3e4f7", best:true,  d:"High-pigment mattes & foil shimmers for everyday to festive eyes."},
+  {id:10, n:"Vitamin C Serum",           c:"Skincare",  nav:"Skin",      p:699,  mrp:899,  r:4.8, rev:740, tag:"10% Vit C • 30ml",   e:"🍊", bg:"#fff0d9", best:true,  d:"Fades dark spots, evens complexion & boosts glowing radiance."},
+  {id:11, n:"Aloe Face Wash",            c:"Skincare",  nav:"Skin",      p:219,  mrp:279,  r:4.4, rev:380, tag:"Gentle Cleanser",    e:"🌿", bg:"#e3f5e6", best:false, d:"Soap-free soothing daily gel wash that keeps skin supple."},
+  {id:12, n:"Moisturiser SPF 30",        c:"Skincare",  nav:"Skin",      p:399,  mrp:499,  r:4.6, rev:510, tag:"Non-Greasy 50g",     e:"☀️", bg:"#fff5d6", best:false, d:"Hyaluronic hydration + broad-spectrum UVA/UVB daily shield."},
+  {id:13, n:"Argan Hair Oil",            c:"Hair",      nav:"Hair",      p:379,  mrp:499,  r:4.5, rev:295, tag:"Frizz Control 100ml",e:"💧", bg:"#faeed9", best:false, d:"Moroccan argan shine & split-end care for silky-soft hair."},
+  {id:14, n:"Nail Polish Set",           c:"Nails",     nav:"Makeup",    p:259,  mrp:349,  r:4.3, rev:215, tag:"6 Glossy Colours",   e:"💅", bg:"#ffe0ec", best:false, d:"Chip-resistant salon gel finish with fast-drying formula."},
+  {id:15, n:"Perfume Mist",              c:"Fragrance", nav:"Fragrance", p:499,  mrp:699,  r:4.7, rev:410, tag:"Rose & Musk 100ml",  e:"🌹", bg:"#ffe3ed", best:true,  d:"Fresh floral mist that lingers softly from morning to night."},
+  {id:16, n:"24K Rose Gold Elixir",      c:"Skincare",  nav:"Skin",      p:899,  mrp:1199, r:4.9, rev:185, tag:"Bridal Glow Oil 30ml",e:"✨",bg:"#fdf0dc", best:true,  d:"Infused with 24K gold flakes & rosehip for glass-skin luminosity."},
+  {id:17, n:"Saffron Night Cream",       c:"Skincare",  nav:"Skin",      p:649,  mrp:849,  r:4.6, rev:260, tag:"Kashmiri Kesar 50g", e:"🏺", bg:"#fce8dc", best:false, d:"Overnight skin brightening & repair enriched with saffron extract."},
+  {id:18, n:"Velvet Oud Eau de Parfum",  c:"Fragrance", nav:"Fragrance", p:999,  mrp:1399, r:4.8, rev:320, tag:"Long-Lasting 50ml",  e:"🥀", bg:"#f5e3ea", best:true,  d:"Rich Arabian oud, warm amber & damask rose evening fragrance."},
+  {id:19, n:"Keratin Hair Masque",       c:"Hair",      nav:"Hair",      p:529,  mrp:699,  r:4.5, rev:230, tag:"Deep Spa Repair 200g",e:"🥥",bg:"#f4ece1", best:false, d:"Restores silky smoothness and bounce in just 10 minutes."},
+  {id:20, n:"Royal Bridal Trousseau",    c:"Bridal",    nav:"Bridal & Luxe",p:1899,mrp:2599,r:4.9, rev:142, tag:"7-Piece Complete Kit",e:"👑",bg:"#ffe3ee", best:true,  d:"Complete wedding vanity box with curated shades & keepsake pouch."}
 ];
+
+function normalizeHex(hex, fallback = "#c81d4e") {
+  const s = String(hex || "").trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(s)) return s.toLowerCase();
+  if (/^#[0-9a-fA-F]{3}$/.test(s)) {
+    return ("#" + s[1] + s[1] + s[2] + s[2] + s[3] + s[3]).toLowerCase();
+  }
+  return fallback;
+}
+
+function getDefaultShadesForCategory(cat, tag, bg) {
+  const baseList = SHADE_SETS[cat] || SHADE_SETS.Lips;
+  return baseList.map((s, idx) => ({
+    id: `def-${cat}-${idx}`,
+    name: s.name,
+    finish: s.finish || tag || `${cat} Shade`,
+    hex: normalizeHex(s.hex, SWATCH_PALETTE[idx % SWATCH_PALETTE.length]),
+    bg: bg || CATEGORY_BG[cat] || s.bg || "#ffe3ec",
+    disabled: false
+  }));
+}
+
+// Attach rich shade objects (name, finish, hex, bg, disabled) to every product
+function attachShadesToProduct(p) {
+  if (Array.isArray(p.customShades) && p.customShades.length) {
+    p.shades = p.customShades.map((sh, idx) => ({
+      id: sh.id || `${p.id}-sh-${idx}`,
+      name: String(sh.name || `Shade ${idx + 1}`).trim(),
+      finish: String(sh.finish || p.tag || `${p.c} Finish`).trim(),
+      hex: normalizeHex(sh.hex, SWATCH_PALETTE[idx % SWATCH_PALETTE.length]),
+      bg: p.img ? (CATEGORY_BG[p.c] || "#ffe3ec") : (p.bg || CATEGORY_BG[p.c] || "#ffe3ec"),
+      disabled: !!sh.disabled
+    }));
+    return;
+  }
+  if (Array.isArray(p.customShadeNames) && p.customShadeNames.length) {
+    p.shades = p.customShadeNames.map((name, idx) => ({
+      id: `${p.id}-c-${idx}`,
+      name: String(name).trim(),
+      finish: p.tag || `${p.c} Variant`,
+      hex: normalizeHex(SWATCH_PALETTE[idx % SWATCH_PALETTE.length]),
+      bg: p.img ? (CATEGORY_BG[p.c] || "#ffe3ec") : (p.bg || CATEGORY_BG[p.c] || "#ffe3ec"),
+      disabled: false
+    }));
+    return;
+  }
+  const baseList = SHADE_SETS[p.c] || SHADE_SETS.Lips;
+  p.shades = baseList.map((s, idx) => ({
+    id: `${p.id}-${idx}`,
+    name: s.name,
+    finish: s.finish,
+    hex: s.hex,
+    bg: p.img ? (CATEGORY_BG[p.c] || s.bg) : s.bg,
+    disabled: false
+  }));
+}
+
+function isProductDisabled(p) {
+  return !!(p.disabled || p.stockStatus === "out_of_stock");
+}
+
+function getBadgeInfo(p) {
+  if (isProductDisabled(p)) {
+    return { text: "DISABLED", cls: "badge-disabled" };
+  }
+  const style = p.badgeStyle || "auto";
+  if (style === "none") return null;
+  if (style === "bestseller") return { text: "BESTSELLER", cls: "badge-best" };
+  if (style === "new") return { text: "NEW ARRIVAL", cls: "badge-new" };
+  if (style === "bridal") return { text: "BRIDAL PICK", cls: "badge-bridal" };
+  if (style === "offer") return { text: p.offerLabel || "OFFER", cls: "badge-offer" };
+  if (p.best) return { text: "BESTSELLER", cls: "badge-best" };
+  return { text: p.offerLabel || "OFFER", cls: "badge-offer" };
+}
+
+function renderVisual(prod, className) {
+  if (prod.img) {
+    return `<img class="${className}" src="${prod.img}" alt="${prod.n}" onerror="this.style.display='none'">`;
+  }
+  const emojiCls = className === "stage-img" ? "stage-emoji" : "pic-emoji";
+  return `<span class="${emojiCls}">${prod.e || CATEGORY_EMOJI[prod.c] || "✨"}</span>`;
+}
+
+function serializeProductData(p) {
+  return {
+    id: p.id,
+    n: p.n,
+    c: p.c,
+    nav: p.nav,
+    p: p.p,
+    mrp: p.mrp,
+    r: p.r,
+    rev: p.rev,
+    tag: p.tag,
+    e: p.e,
+    bg: p.bg,
+    best: !!p.best,
+    disabled: !!p.disabled,
+    stockStatus: p.stockStatus || (p.disabled ? "out_of_stock" : "in_stock"),
+    badgeStyle: p.badgeStyle || "auto",
+    offerLabel: p.offerLabel || "",
+    d: p.d,
+    img: p.img || "",
+    customShades: Array.isArray(p.customShades) ? p.customShades : null,
+    customShadeNames: p.customShadeNames || null
+  };
+}
+
+function loadProductOverrides() {
+  try {
+    const overrides = JSON.parse(localStorage.getItem("ac_product_overrides") || "{}");
+    if (!overrides || typeof overrides !== "object") return;
+    PRODUCTS.forEach(p => {
+      const ov = overrides[String(p.id)];
+      if (!ov || typeof ov !== "object") return;
+      Object.assign(p, ov);
+      if (!p.e) p.e = CATEGORY_EMOJI[p.c] || "✨";
+      if (!p.bg) p.bg = CATEGORY_BG[p.c] || "#ffe3ec";
+      if (!p.stockStatus) p.stockStatus = p.disabled ? "out_of_stock" : "in_stock";
+      if (!p.badgeStyle) p.badgeStyle = "auto";
+    });
+  } catch (e) {}
+}
+
+function saveProductOverrides() {
+  try {
+    const overrides = {};
+    PRODUCTS.filter(p => !p.isCustom).forEach(p => {
+      overrides[String(p.id)] = serializeProductData(p);
+    });
+    localStorage.setItem("ac_product_overrides", JSON.stringify(overrides));
+  } catch (e) {}
+}
+
+function clearProductOverrides() {
+  try {
+    localStorage.removeItem("ac_product_overrides");
+  } catch (e) {}
+}
+
+function loadCustomProducts() {
+  try {
+    const raw = JSON.parse(localStorage.getItem("ac_custom_products") || "[]");
+    if (!Array.isArray(raw)) return;
+    raw.forEach(cp => {
+      if (!cp || !cp.id || !cp.n) return;
+      if (PRODUCTS.some(existing => existing.id === cp.id)) return;
+      const item = {
+        ...cp,
+        e: cp.e || CATEGORY_EMOJI[cp.c] || "✨",
+        bg: cp.bg || CATEGORY_BG[cp.c] || "#ffe3ec",
+        stockStatus: cp.stockStatus || (cp.disabled ? "out_of_stock" : "in_stock"),
+        badgeStyle: cp.badgeStyle || "auto",
+        isCustom: true
+      };
+      PRODUCTS.push(item);
+    });
+  } catch (e) {}
+}
+
+function saveCustomProducts() {
+  try {
+    const customs = PRODUCTS.filter(p => p.isCustom).map(p => ({
+      ...serializeProductData(p),
+      id: p.id
+    }));
+    localStorage.setItem("ac_custom_products", JSON.stringify(customs));
+  } catch (e) {}
+}
+
+function persistProduct(prod) {
+  attachShadesToProduct(prod);
+  if (prod.isCustom) saveCustomProducts();
+  else saveProductOverrides();
+}
+
+function getOwnerPin() {
+  try {
+    return localStorage.getItem("ac_owner_pin") || SHOP.defaultPin;
+  } catch (e) {
+    return SHOP.defaultPin;
+  }
+}
+
+function setOwnerPin(pin) {
+  try {
+    localStorage.setItem("ac_owner_pin", pin);
+  } catch (e) {}
+}
+
+loadProductOverrides();
+loadCustomProducts();
+PRODUCTS.forEach(attachShadesToProduct);
 
 const NAV_ITEMS = ["All", "Makeup", "Skin", "Hair", "Fragrance", "Bridal & Luxe", "Bestsellers"];
 const BUBBLE_CATS = [
@@ -984,8 +2555,9 @@ const BUBBLE_CATS = [
 ];
 
 const $ = s => document.querySelector(s);
-const inr = n => "₹" + n.toLocaleString("en-IN");
+const inr = n => "₹" + Number(n || 0).toLocaleString("en-IN");
 
+// Cart keys use `<productId>__<shadeName>` so different shades of the same product can be added separately
 let cart = {};
 let wishlist = [];
 let activeNav = "All";
@@ -995,14 +2567,26 @@ let searchTerm = "";
 let sortBy = "featured";
 let lastOrderMsg = "";
 
-try { cart = JSON.parse(localStorage.getItem("ac_nykaa_cart") || "{}"); } catch(e) {}
+// View & Detail page state
+let currentProductId = null;
+let selectedShadeByProd = {};
+let detailQty = 1;
+
+try { cart = JSON.parse(localStorage.getItem("ac_nykaa_cart_v2") || "{}"); } catch(e) {}
 try { wishlist = JSON.parse(localStorage.getItem("ac_nykaa_wish") || "[]"); } catch(e) {}
 
 function saveState() {
   try {
-    localStorage.setItem("ac_nykaa_cart", JSON.stringify(cart));
+    localStorage.setItem("ac_nykaa_cart_v2", JSON.stringify(cart));
     localStorage.setItem("ac_nykaa_wish", JSON.stringify(wishlist));
   } catch(e) {}
+}
+
+function getSelectedShade(product) {
+  const enabledShades = product.shades.filter(s => !s.disabled);
+  const pool = enabledShades.length ? enabledShades : product.shades;
+  const savedName = selectedShadeByProd[product.id];
+  return pool.find(s => s.name === savedName) || pool[0];
 }
 
 function copyText(text, btn) {
@@ -1019,6 +2603,43 @@ function copyText(text, btn) {
     btn.textContent = "Copied ✓";
     setTimeout(() => btn.textContent = old, 1400);
   }
+}
+
+function syncViewWithHash() {
+  const m = window.location.hash.match(/^#product-(\d+)$/);
+  if (m) {
+    const prod = PRODUCTS.find(p => p.id === Number(m[1]));
+    if (prod) {
+      currentProductId = prod.id;
+      detailQty = 1;
+      $("#storeView").classList.add("hidden");
+      $("#detailView").classList.add("active");
+      renderDetailPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+  }
+  currentProductId = null;
+  $("#detailView").classList.remove("active");
+  $("#storeView").classList.remove("hidden");
+}
+
+function openProductPage(id) {
+  const prod = PRODUCTS.find(p => p.id === Number(id));
+  if (!prod) return;
+  const firstAvail = prod.shades.find(s => !s.disabled) || prod.shades[0];
+  if (!selectedShadeByProd[prod.id]) {
+    selectedShadeByProd[prod.id] = firstAvail.name;
+  }
+  window.location.hash = `#product-${prod.id}`;
+  syncViewWithHash();
+}
+
+function backToStore() {
+  if (window.location.hash.startsWith("#product-")) {
+    history.pushState("", document.title, window.location.pathname + window.location.search);
+  }
+  syncViewWithHash();
 }
 
 function renderNavAndBubbles() {
@@ -1039,6 +2660,8 @@ function renderNavAndBubbles() {
 
 function getFilteredProducts() {
   let list = PRODUCTS.filter(p => {
+    // Disabled products are hidden for regular shoppers, but visible when Owner Mode is unlocked
+    if (isProductDisabled(p) && !ownerUnlocked) return false;
     if (onlyWish && !wishlist.includes(p.id)) return false;
     if (activeNav !== "All") {
       if (activeNav === "Bestsellers" && !p.best) return false;
@@ -1046,7 +2669,8 @@ function getFilteredProducts() {
     }
     if (activeBubble !== "All" && p.c !== activeBubble) return false;
     if (searchTerm) {
-      const hay = `${p.n} ${p.c} ${p.nav} ${p.tag} ${p.d}`.toLowerCase();
+      const shadeNames = p.shades.map(s => s.name).join(" ");
+      const hay = `${p.n} ${p.c} ${p.nav} ${p.tag} ${p.offerLabel || ""} ${p.d} ${shadeNames}`.toLowerCase();
       if (!hay.includes(searchTerm)) return false;
     }
     return true;
@@ -1071,32 +2695,54 @@ function renderGrid() {
   }
 
   $("#grid").innerHTML = list.map(p => {
-    const off = Math.round(((p.mrp - p.p) / p.mrp) * 100);
+    const off = p.mrp > p.p ? Math.round(((p.mrp - p.p) / p.mrp) * 100) : 0;
     const liked = wishlist.includes(p.id);
+    const disabledProd = isProductDisabled(p);
+    const availShades = p.shades.filter(s => !s.disabled);
+    const canBuy = !disabledProd && availShades.length > 0;
+    const badge = getBadgeInfo(p);
+
+    const previewDots = p.shades.slice(0, 4).map(s =>
+      `<span class="mini-dot" style="background:${s.hex};opacity:${s.disabled ? ".35" : "1"}" title="${s.name}${s.disabled ? " (Disabled)" : ""}"></span>`
+    ).join("");
+    const extraCount = p.shades.length > 4 ? `<span class="mini-more">+${p.shades.length - 4}</span>` : "";
+
+    let stockHtml = "";
+    if (disabledProd) {
+      stockHtml = `<span class="stock-chip stock-out">Disabled / Unavailable</span>`;
+    } else if (p.stockStatus === "low_stock") {
+      stockHtml = `<span class="stock-chip stock-low">Low Stock · Hurry</span>`;
+    } else if (!availShades.length) {
+      stockHtml = `<span class="stock-chip stock-out">Shades Unavailable</span>`;
+    }
+
     return `
-      <article class="card">
-        <span class="badge-top ${p.best ? "badge-best" : "badge-offer"}">${p.best ? "BESTSELLER" : "OFFER"}</span>
+      <article class="card${disabledProd ? " disabled-card" : ""}">
+        ${badge ? `<span class="badge-top ${badge.cls}">${badge.text}</span>` : ""}
         <button type="button" class="heart-btn${liked ? " liked" : ""}" data-wish="${p.id}" aria-label="Toggle wishlist">${liked ? "♥" : "♡"}</button>
-        <div class="pic-box" style="background:${p.bg}">
-          <span class="pic-emoji">${p.e}</span>
-          <span class="shade-pill">${p.tag}</span>
+        <div class="pic-box" style="background:${p.bg}" data-open="${p.id}" title="Click to view all shades & details">
+          ${renderVisual(p, "prod-img")}
+          <span class="shade-pill">${p.offerLabel ? `${p.offerLabel} · ` : ""}${p.tag}</span>
+          <div class="mini-swatches" aria-hidden="true">${previewDots}${extraCount}</div>
         </div>
         <div class="card-body">
-          <div class="brand-tag">Aditya Cosmetic</div>
-          <h3 class="prod-title">${p.n}</h3>
+          <div class="brand-tag">Aditya Cosmetic · ${p.c}</div>
+          <h3 class="prod-title" data-open="${p.id}">${p.n}</h3>
+          ${stockHtml}
           <div class="prod-desc">${p.d}</div>
+          <button type="button" class="shades-link" data-open="${p.id}">🎨 ${availShades.length}/${p.shades.length} Shades Available · View Page</button>
           <div class="rating-row">
-            <span class="star-pill">★ ${p.r.toFixed(1)}</span>
+            <span class="star-pill">★ ${Number(p.r).toFixed(1)}</span>
             <span class="rev-cnt">(${p.rev})</span>
           </div>
           <div class="price-row">
             <span class="sell-price">${inr(p.p)}</span>
-            <span class="mrp-price">${inr(p.mrp)}</span>
-            <span class="off-tag">${off}% OFF</span>
+            ${p.mrp > p.p ? `<span class="mrp-price">${inr(p.mrp)}</span>` : ""}
+            ${off > 0 ? `<span class="off-tag">${off}% OFF</span>` : ""}
           </div>
           <div class="card-actions">
-            <button type="button" class="btn-add" data-add="${p.id}">Add to Bag</button>
-            <button type="button" class="btn-buy" data-buy="${p.id}">Buy Now</button>
+            <button type="button" class="btn-add" data-add="${p.id}" ${!canBuy ? "disabled" : ""}>${canBuy ? "Add to Bag" : "Unavailable"}</button>
+            <button type="button" class="btn-buy" data-buy="${p.id}" ${!canBuy ? "disabled" : ""}>Buy Now</button>
           </div>
         </div>
       </article>
@@ -1104,25 +2750,200 @@ function renderGrid() {
   }).join("");
 }
 
-function getValidCartIds() {
-  return Object.keys(cart).filter(id => cart[id] > 0 && PRODUCTS.some(p => p.id == id));
+function renderDetailPage() {
+  const prod = PRODUCTS.find(p => p.id === currentProductId);
+  if (!prod) return;
+
+  const disabledProd = isProductDisabled(prod);
+  const availShades = prod.shades.filter(s => !s.disabled);
+  const activeShade = getSelectedShade(prod);
+  const activeShadeUsable = !disabledProd && !activeShade.disabled && availShades.length > 0;
+  const off = prod.mrp > prod.p ? Math.round(((prod.mrp - prod.p) / prod.mrp) * 100) : 0;
+  const liked = wishlist.includes(prod.id);
+  const badge = getBadgeInfo(prod);
+
+  $("#detailBreadcrumb").innerHTML = `
+    <a href="#" id="bcStoreLink">Store</a>
+    <span>/</span>
+    <span>${prod.nav}</span>
+    <span>/</span>
+    <span>${prod.c}</span>
+    <span>/</span>
+    <b style="color:var(--ink)">${prod.n}</b>
+  `;
+
+  const swatchesHtml = prod.shades.map(s => {
+    const isSelected = s.name === activeShade.name;
+    const isOff = !!s.disabled;
+    return `
+      <button type="button" class="swatch-btn${isSelected ? " on" : ""}${isOff ? " shade-disabled" : ""}" data-pick-shade="${encodeURIComponent(s.name)}" aria-pressed="${isSelected}" ${isOff ? "disabled" : ""}>
+        <span class="swatch-circle" style="background:${s.hex}"></span>
+        <span class="swatch-meta">
+          <span class="swatch-name">${s.name}</span>
+          <span class="swatch-finish">${s.finish}</span>
+          ${isOff ? `<span class="swatch-unavail">Disabled / Sold Out</span>` : ""}
+        </span>
+      </button>
+    `;
+  }).join("");
+
+  const askMsg = `Hi Aditya Cosmetic! I'm checking *${prod.n}* in shade *${activeShade.name}* (${activeShade.finish}). Could you share more details?`;
+  const askWaUrl = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(askMsg)}`;
+
+  $("#detailPanel").innerHTML = `
+    <div class="stage-wrap">
+      <div class="detail-stage" style="background:linear-gradient(145deg, ${activeShade.bg}, ${prod.bg});box-shadow:0 12px 28px ${activeShade.hex}2b">
+        <div class="stage-glow" style="background:${activeShade.hex}"></div>
+        ${badge ? `<span class="badge-top ${badge.cls}">${badge.text}</span>` : ""}
+        ${renderVisual(prod, "stage-img")}
+        <div class="stage-active-chip">
+          <span class="stage-dot" style="background:${activeShade.hex}"></span>
+          <span>Shade: ${activeShade.name}${activeShade.disabled ? " (Disabled)" : ""}</span>
+        </div>
+      </div>
+      <div class="stage-perks">
+        <div class="perk-box"><b>100% Genuine</b>Sourced in Jammu</div>
+        <div class="perk-box"><b>${availShades.length}/${prod.shades.length} Shades</b>Swatch Preview</div>
+        <div class="perk-box"><b>Free Delivery</b>Pan-India &amp; Local</div>
+      </div>
+    </div>
+
+    <div class="detail-info">
+      <div class="detail-meta-top">
+        <span class="detail-brand">Aditya Cosmetic · ${prod.c}</span>
+        ${prod.offerLabel ? `<span class="badge-offer" style="padding:3px 9px;border-radius:99px;font-size:.74rem;font-weight:800">${prod.offerLabel}</span>` : ""}
+        ${disabledProd ? `<span class="stock-chip stock-out">Disabled Product</span>` : prod.stockStatus === "low_stock" ? `<span class="stock-chip stock-low">Low Stock · Few Left</span>` : `<span class="stock-chip stock-in">In Stock</span>`}
+        <span class="star-pill">★ ${Number(prod.r).toFixed(1)}</span>
+        <span class="rev-cnt">${prod.rev} verified ratings</span>
+      </div>
+
+      <h1 class="detail-title">${prod.n}</h1>
+      <p class="detail-desc">${prod.d}</p>
+
+      <div class="detail-price-box">
+        <span class="detail-sell">${inr(prod.p)}</span>
+        ${prod.mrp > prod.p ? `<span class="detail-mrp">${inr(prod.mrp)}</span>` : ""}
+        ${off > 0 ? `<span class="detail-off">${off}% OFF</span>` : ""}
+        <span class="detail-tax">Inclusive of all taxes · ${prod.tag}</span>
+      </div>
+
+      <div class="shade-selector-box">
+        <div class="shade-header">
+          <span class="shade-header-label">Choose Shade / Variant (${availShades.length} of ${prod.shades.length} Available):</span>
+          <span class="shade-selected-readout">
+            <span class="stage-dot" style="background:${activeShade.hex}"></span>
+            ${activeShade.name} · ${activeShade.finish}
+          </span>
+        </div>
+        <div class="swatches-grid">
+          ${swatchesHtml}
+        </div>
+      </div>
+
+      <div class="detail-buy-row">
+        <div class="detail-qty">
+          <button type="button" id="detQtyDec" aria-label="Decrease quantity" ${!activeShadeUsable ? "disabled" : ""}>−</button>
+          <span id="detQtyVal">${detailQty}</span>
+          <button type="button" id="detQtyInc" aria-label="Increase quantity" ${!activeShadeUsable ? "disabled" : ""}>+</button>
+        </div>
+        <button type="button" class="detail-add-btn" id="detAddBtn" ${!activeShadeUsable ? "disabled" : ""}>${activeShadeUsable ? `Add ${activeShade.name} to Bag` : "Currently Unavailable"}</button>
+        <button type="button" class="detail-buy-btn" id="detBuyBtn" ${!activeShadeUsable ? "disabled" : ""}>Buy Now (${inr(prod.p * detailQty)})</button>
+      </div>
+
+      <div class="detail-sec-actions">
+        <button type="button" class="detail-wish-btn${liked ? " liked" : ""}" id="detWishBtn">
+          ${liked ? "♥ Saved in Wishlist" : "♡ Save to Wishlist"}
+        </button>
+        <a class="wa-ask-link" href="${askWaUrl}" target="_blank" rel="noopener">
+          💬 Ask About "${activeShade.name}" on WhatsApp (+91 9797787911)
+        </a>
+      </div>
+    </div>
+  `;
+
+  // Render Related Products (excluding disabled items for non-owners)
+  const visiblePool = PRODUCTS.filter(p => p.id !== prod.id && (!isProductDisabled(p) || ownerUnlocked));
+  const sameCat = visiblePool.filter(p => p.c === prod.c || p.nav === prod.nav);
+  const others = visiblePool.filter(p => !sameCat.includes(p));
+  const related = [...sameCat, ...others].slice(0, 4);
+
+  $("#relatedGrid").innerHTML = related.map(p => {
+    const rOff = p.mrp > p.p ? Math.round(((p.mrp - p.p) / p.mrp) * 100) : 0;
+    const rLiked = wishlist.includes(p.id);
+    const rCanBuy = !isProductDisabled(p) && p.shades.some(s => !s.disabled);
+    const rBadge = getBadgeInfo(p);
+    return `
+      <article class="card${isProductDisabled(p) ? " disabled-card" : ""}">
+        ${rBadge ? `<span class="badge-top ${rBadge.cls}">${rBadge.text}</span>` : ""}
+        <button type="button" class="heart-btn${rLiked ? " liked" : ""}" data-wish="${p.id}" aria-label="Toggle wishlist">${rLiked ? "♥" : "♡"}</button>
+        <div class="pic-box" style="background:${p.bg}" data-open="${p.id}">
+          ${renderVisual(p, "prod-img")}
+          <span class="shade-pill">${p.shades.length} Shades</span>
+        </div>
+        <div class="card-body">
+          <div class="brand-tag">Aditya Cosmetic · ${p.c}</div>
+          <h4 class="prod-title" data-open="${p.id}">${p.n}</h4>
+          <div class="rating-row">
+            <span class="star-pill">★ ${Number(p.r).toFixed(1)}</span>
+            <span class="rev-cnt">(${p.rev})</span>
+          </div>
+          <div class="price-row">
+            <span class="sell-price">${inr(p.p)}</span>
+            ${p.mrp > p.p ? `<span class="mrp-price">${inr(p.mrp)}</span>` : ""}
+            ${rOff > 0 ? `<span class="off-tag">${rOff}% OFF</span>` : ""}
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-open="${p.id}">Select Shade</button>
+            <button type="button" class="btn-buy" data-buy="${p.id}" ${!rCanBuy ? "disabled" : ""}>Buy Now</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function parseCartKey(key) {
+  const parts = String(key).split("__");
+  const prodId = Number(parts[0]);
+  const prod = PRODUCTS.find(p => p.id === prodId);
+  if (!prod) return null;
+  const shadeName = parts[1] || prod.shades[0].name;
+  const shadeObj = prod.shades.find(s => s.name === shadeName) || prod.shades[0];
+  return { key, prod, shade: shadeObj };
+}
+
+function getValidCartEntries() {
+  return Object.keys(cart)
+    .filter(k => cart[k] > 0)
+    .map(parseCartKey)
+    .filter(entry => entry && !isProductDisabled(entry.prod) && !entry.shade.disabled);
+}
+
+function addProductToBag(prodId, shadeName, qty = 1) {
+  const prod = PRODUCTS.find(p => p.id === Number(prodId));
+  if (!prod || isProductDisabled(prod)) return;
+  const chosenShadeObj = prod.shades.find(s => s.name === shadeName && !s.disabled) || getSelectedShade(prod);
+  if (!chosenShadeObj || chosenShadeObj.disabled) return;
+  const key = `${prod.id}__${chosenShadeObj.name}`;
+  cart[key] = (cart[key] || 0) + qty;
+  renderBag();
 }
 
 function calcTotals() {
-  const ids = getValidCartIds();
+  const entries = getValidCartEntries();
   let mrpSum = 0;
   let sellSum = 0;
-  ids.forEach(id => {
-    const prod = PRODUCTS.find(p => p.id == id);
-    mrpSum += prod.mrp * cart[id];
-    sellSum += prod.p * cart[id];
+  entries.forEach(({ key, prod }) => {
+    const q = cart[key];
+    mrpSum += prod.mrp * q;
+    sellSum += prod.p * q;
   });
   const pm = document.querySelector('input[name="pm"]:checked').value;
   const codFee = (sellSum > 0 && pm === "Cash on Delivery") ? SHOP.cod : 0;
   return {
     mrpSum,
     sellSum,
-    discount: mrpSum - sellSum,
+    discount: Math.max(0, mrpSum - sellSum),
     codFee,
     grandTotal: sellSum + codFee,
     pm
@@ -1169,33 +2990,34 @@ function updatePaymentUI() {
 }
 
 function renderBag() {
-  const ids = getValidCartIds();
-  const totalQty = ids.reduce((sum, id) => sum + cart[id], 0);
+  const entries = getValidCartEntries();
+  const totalQty = entries.reduce((sum, { key }) => sum + cart[key], 0);
   $("#cc").textContent = totalQty;
   $("#drawerCount").textContent = totalQty;
 
-  if (!ids.length) {
+  if (!entries.length) {
     $("#bagItems").innerHTML = `<p style="color:var(--mute);font-size:.88rem;margin:4px 0">Your beauty bag is empty. Add products from the catalog!</p>`;
   } else {
-    $("#bagItems").innerHTML = ids.map(id => {
-      const p = PRODUCTS.find(x => x.id == id);
-      return `
-        <div class="bag-item">
-          <div class="bag-item-info">
-            <div class="bag-thumb" style="background:${p.bg}">${p.e}</div>
-            <div>
-              <div style="font-weight:700;font-size:.9rem">${p.n}</div>
-              <div style="font-size:.78rem;color:var(--mute)">${inr(p.p)} <span style="text-decoration:line-through">${inr(p.mrp)}</span></div>
+    $("#bagItems").innerHTML = entries.map(({ key, prod, shade }) => `
+      <div class="bag-item">
+        <div class="bag-item-info">
+          <div class="bag-thumb" style="background:${shade.bg || prod.bg}">${renderVisual(prod, "bag-img")}</div>
+          <div>
+            <div style="font-weight:700;font-size:.9rem">${prod.n}</div>
+            <div class="bag-shade-badge">
+              <span class="bag-shade-dot" style="background:${shade.hex}"></span>
+              <span>Shade: ${shade.name}</span>
             </div>
-          </div>
-          <div class="qty-ctrl">
-            <button type="button" data-dec="${id}" aria-label="Decrease">−</button>
-            <span>${cart[id]}</span>
-            <button type="button" data-inc="${id}" aria-label="Increase">+</button>
+            <div style="font-size:.78rem;color:var(--mute)">${inr(prod.p)} <span style="text-decoration:line-through">${inr(prod.mrp)}</span></div>
           </div>
         </div>
-      `;
-    }).join("");
+        <div class="qty-ctrl">
+          <button type="button" data-dec="${encodeURIComponent(key)}" aria-label="Decrease">−</button>
+          <span>${cart[key]}</span>
+          <button type="button" data-inc="${encodeURIComponent(key)}" aria-label="Increase">+</button>
+        </div>
+      </div>
+    `).join("");
   }
 
   const { mrpSum, discount } = calcTotals();
@@ -1218,8 +3040,70 @@ function openBagDrawer(scrollToPay = false) {
 document.addEventListener("click", e => {
   const t = e.target;
 
+  // Open Dedicated Product Page
+  const opener = t.closest("[data-open]");
+  if (opener) {
+    openProductPage(opener.dataset.open);
+    return;
+  }
+
+  // Back to Store from Detail View
+  if (t.id === "backToStoreBtn" || t.id === "bcStoreLink") {
+    e.preventDefault();
+    backToStore();
+    return;
+  }
+
+  // Shade Swatch Selection on Detail Page
+  const swatchBtn = t.closest("[data-pick-shade]");
+  if (swatchBtn && currentProductId && !swatchBtn.disabled) {
+    const shadeName = decodeURIComponent(swatchBtn.dataset.pickShade);
+    selectedShadeByProd[currentProductId] = shadeName;
+    renderDetailPage();
+    return;
+  }
+
+  // Detail Page Quantity & Actions
+  if (t.id === "detQtyDec" && currentProductId) {
+    detailQty = Math.max(1, detailQty - 1);
+    renderDetailPage();
+    return;
+  }
+  if (t.id === "detQtyInc" && currentProductId) {
+    detailQty = Math.min(20, detailQty + 1);
+    renderDetailPage();
+    return;
+  }
+  if (t.id === "detAddBtn" && currentProductId) {
+    const prod = PRODUCTS.find(p => p.id === currentProductId);
+    const sh = getSelectedShade(prod);
+    addProductToBag(prod.id, sh.name, detailQty);
+    const old = t.textContent;
+    t.textContent = `Added (${sh.name}) ✓`;
+    setTimeout(() => { t.textContent = old; }, 1000);
+    return;
+  }
+  if (t.id === "detBuyBtn" && currentProductId) {
+    const prod = PRODUCTS.find(p => p.id === currentProductId);
+    const sh = getSelectedShade(prod);
+    addProductToBag(prod.id, sh.name, detailQty);
+    openBagDrawer(true);
+    return;
+  }
+  if (t.id === "detWishBtn" && currentProductId) {
+    const id = currentProductId;
+    if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id);
+    else wishlist.push(id);
+    saveState();
+    renderNavAndBubbles();
+    renderGrid();
+    renderDetailPage();
+    return;
+  }
+
   // Category Nav Tabs
   if (t.dataset.nav) {
+    if (currentProductId) backToStore();
     onlyWish = false;
     activeNav = t.dataset.nav;
     activeBubble = "All";
@@ -1230,6 +3114,7 @@ document.addEventListener("click", e => {
   // Circular Category Bubbles
   const bub = t.closest("[data-bub]");
   if (bub) {
+    if (currentProductId) backToStore();
     onlyWish = false;
     activeBubble = bub.dataset.bub;
     activeNav = "All";
@@ -1245,32 +3130,37 @@ document.addEventListener("click", e => {
     saveState();
     renderNavAndBubbles();
     renderGrid();
+    if (currentProductId === id) renderDetailPage();
   }
 
-  // Add to Bag
+  // Add to Bag (uses default or currently picked shade)
   if (t.dataset.add) {
-    const id = t.dataset.add;
-    cart[id] = (cart[id] || 0) + 1;
-    renderBag();
+    const id = Number(t.dataset.add);
+    const prod = PRODUCTS.find(p => p.id === id);
+    const sh = prod ? getSelectedShade(prod).name : "";
+    addProductToBag(id, sh, 1);
     t.textContent = "Added ✓";
     setTimeout(() => { t.textContent = "Add to Bag"; }, 850);
   }
 
   // Buy Now -> Add & Jump straight to Step 1 Payment
   if (t.dataset.buy) {
-    const id = t.dataset.buy;
-    cart[id] = (cart[id] || 0) + 1;
-    renderBag();
+    const id = Number(t.dataset.buy);
+    const prod = PRODUCTS.find(p => p.id === id);
+    const sh = prod ? getSelectedShade(prod).name : "";
+    addProductToBag(id, sh, 1);
     openBagDrawer(true);
   }
 
   // Bag Quantity Controls
   if (t.dataset.inc) {
-    cart[t.dataset.inc]++;
+    const k = decodeURIComponent(t.dataset.inc);
+    cart[k] = (cart[k] || 0) + 1;
     renderBag();
   }
   if (t.dataset.dec) {
-    if (--cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec];
+    const k = decodeURIComponent(t.dataset.dec);
+    if (--cart[k] <= 0) delete cart[k];
     renderBag();
   }
 
@@ -1285,8 +3175,11 @@ document.addEventListener("click", e => {
   if (t.id === "copyOrderBtn" && lastOrderMsg) copyText(lastOrderMsg, t);
 });
 
+window.addEventListener("hashchange", syncViewWithHash);
+
 $("#logoReset").onclick = e => {
   e.preventDefault();
+  backToStore();
   onlyWish = false;
   activeNav = "All";
   activeBubble = "All";
@@ -1297,12 +3190,14 @@ $("#logoReset").onclick = e => {
 };
 
 $("#wishFilterBtn").onclick = () => {
+  if (currentProductId) backToStore();
   onlyWish = !onlyWish;
   renderNavAndBubbles();
   renderGrid();
 };
 
 $("#ctaBestsellers").onclick = () => {
+  if (currentProductId) backToStore();
   onlyWish = false;
   activeNav = "Bestsellers";
   activeBubble = "All";
@@ -1312,6 +3207,7 @@ $("#ctaBestsellers").onclick = () => {
 };
 
 $("#ctaBridal").onclick = () => {
+  if (currentProductId) backToStore();
   onlyWish = false;
   activeNav = "All";
   activeBubble = "Bridal";
@@ -1321,20 +3217,24 @@ $("#ctaBridal").onclick = () => {
 };
 
 $("#openBagBtn").onclick = () => openBagDrawer(false);
-$("#q").oninput = e => { searchTerm = e.target.value.trim().toLowerCase(); renderGrid(); };
+$("#q").oninput = e => {
+  if (currentProductId) backToStore();
+  searchTerm = e.target.value.trim().toLowerCase();
+  renderGrid();
+};
 $("#sortSel").onchange = e => { sortBy = e.target.value; renderGrid(); };
 document.querySelectorAll('input[name="pm"]').forEach(r => r.onchange = updatePaymentUI);
 
 // Step 3: Confirm Payment & Auto-Send Order on WhatsApp to +91 9797787911
 $("#sendWaBtn").onclick = () => {
-  const ids = getValidCartIds();
+  const entries = getValidCartEntries();
   const name = $("#custName").value.trim();
   const phone = $("#custPhone").value.trim();
   const addr = $("#custAddr").value.trim();
   const err = $("#errMsg");
 
-  if (!ids.length) {
-    err.textContent = "Your bag is empty. Please add at least one product.";
+  if (!entries.length) {
+    err.textContent = "Your bag is empty. Please add an available product/shade.";
     return;
   }
   if (!name || !/^\+?[0-9\s-]{10,15}$/.test(phone) || !addr) {
@@ -1346,9 +3246,9 @@ $("#sendWaBtn").onclick = () => {
   const orderId = "AC" + Date.now().toString().slice(-6);
   const { mrpSum, discount, codFee, grandTotal, pm } = calcTotals();
 
-  const itemLines = ids.map(id => {
-    const p = PRODUCTS.find(x => x.id == id);
-    return `• ${p.n} (${p.tag}) × ${cart[id]} = ${inr(p.p * cart[id])}`;
+  const itemLines = entries.map(({ key, prod, shade }) => {
+    const q = cart[key];
+    return `• ${prod.n} — Shade: *${shade.name}* (${shade.finish}) × ${q} = ${inr(prod.p * q)}`;
   });
 
   const payStatus = pm.startsWith("UPI")
@@ -1389,9 +3289,764 @@ $("#sendWaBtn").onclick = () => {
   window.open(waUrl, "_blank");
 };
 
+// ====== SINGLE OWNER STUDIO MODAL (SHADE & COLOR EDITOR, DISABLE, OPTIONS) ======
+let ownerUnlocked = false;
+let uploadedImageDataUrl = "";
+let editingProductId = null;
+let editProdImageDataUrl = "";
+let editClearPhotoFlag = false;
+
+let npDraftShades = getDefaultShadesForCategory("Lips", "", CATEGORY_BG.Lips);
+let epDraftShades = [];
+
+function cloneDraftShades(shades) {
+  return (shades || []).map((s, i) => ({
+    id: s.id || `sh-${Date.now()}-${i}`,
+    name: String(s.name || `Shade ${i + 1}`),
+    finish: String(s.finish || "Matte Finish"),
+    hex: normalizeHex(s.hex, SWATCH_PALETTE[i % SWATCH_PALETTE.length]),
+    disabled: !!s.disabled
+  }));
+}
+
+function renderShadeEditorUI(containerId, prefix, draftList) {
+  const box = $(containerId);
+  if (!box) return;
+
+  const presetsHtml = COLOR_PRESETS.map((pr, idx) => `
+    <button type="button" class="preset-chip" data-shade-preset="${prefix}__${idx}" title="Fill preset ${pr.name}">
+      <span class="preset-dot" style="background:${pr.hex}"></span>
+      <span>${pr.name}</span>
+    </button>
+  `).join("");
+
+  const enabledCount = draftList.filter(s => !s.disabled).length;
+  const rowsHtml = draftList.map((s, idx) => `
+    <div class="shade-item-row${s.disabled ? " is-disabled" : ""}" data-shade-idx="${idx}">
+      <input type="color" value="${normalizeHex(s.hex)}" data-sh-color="${prefix}__${idx}" title="Pick shade color">
+      <input type="text" value="${s.name.replace(/"/g, "&quot;")}" placeholder="Shade name" data-sh-name="${prefix}__${idx}">
+      <input type="text" value="${s.finish.replace(/"/g, "&quot;")}" placeholder="Finish / type" data-sh-finish="${prefix}__${idx}">
+      <span style="font-size:.72rem;font-family:monospace;font-weight:700;color:var(--mute)">${normalizeHex(s.hex)}</span>
+      <div class="shade-row-actions">
+        <button type="button" class="shade-toggle-btn${s.disabled ? " off" : ""}" data-sh-toggle="${prefix}__${idx}">
+          ${s.disabled ? "Disabled" : "Enabled"}
+        </button>
+        <button type="button" class="shade-rm-btn" data-sh-rm="${prefix}__${idx}" title="Remove shade">✕</button>
+      </div>
+    </div>
+  `).join("");
+
+  box.innerHTML = `
+    <div class="shade-editor-hdr">
+      <span class="shade-editor-title">🎨 Shade &amp; Color Options (${enabledCount}/${draftList.length} Active)</span>
+      <button type="button" class="btn-white" id="${prefix}LoadCatShadesBtn" style="padding:3px 9px;font-size:.72rem">Reset From Category</button>
+    </div>
+
+    <div class="shade-presets-row">
+      <span class="shade-presets-label">Quick Presets:</span>
+      ${presetsHtml}
+    </div>
+
+    <div class="shade-add-bar">
+      <input type="text" id="${prefix}NewShadeName" placeholder="New shade name (e.g. Rose Dusk)">
+      <input type="text" id="${prefix}NewShadeFinish" placeholder="Finish (e.g. Velvet Matte)">
+      <input type="color" id="${prefix}NewShadeColor" class="shade-color-picker" value="#c81d4e" title="Choose color">
+      <input type="text" id="${prefix}NewShadeHex" class="shade-hex-input" value="#c81d4e" maxlength="7" aria-label="Hex color code">
+      <button type="button" class="shade-add-btn" id="${prefix}AddShadeBtn">+ Add Shade</button>
+    </div>
+
+    <div class="shade-items-list" id="${prefix}ShadeList">
+      ${rowsHtml || `<div style="font-size:.78rem;color:var(--mute);padding:6px">No shades added yet. Add a shade above or reset from category.</div>`}
+    </div>
+  `;
+
+  // Wire up shade editor events for this prefix
+  const colorInp = $(`#${prefix}NewShadeColor`);
+  const hexInp = $(`#${prefix}NewShadeHex`);
+  colorInp.addEventListener("input", () => {
+    hexInp.value = colorInp.value.toLowerCase();
+  });
+  hexInp.addEventListener("input", () => {
+    const val = hexInp.value.trim();
+    if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+      colorInp.value = val.toLowerCase();
+    }
+  });
+
+  $(`#${prefix}AddShadeBtn`).onclick = () => {
+    const sName = ($(`#${prefix}NewShadeName`).value || "").trim();
+    const sFinish = ($(`#${prefix}NewShadeFinish`).value || "").trim() || "Signature Finish";
+    const sHex = normalizeHex(hexInp.value || colorInp.value, "#c81d4e");
+    if (!sName) return;
+    draftList.push({
+      id: `${prefix}-${Date.now()}-${draftList.length}`,
+      name: sName,
+      finish: sFinish,
+      hex: sHex,
+      disabled: false
+    });
+    renderShadeEditorUI(containerId, prefix, draftList);
+  };
+
+  $(`#${prefix}LoadCatShadesBtn`).onclick = () => {
+    const catSelect = prefix === "np" ? $("#npCat") : $("#epCat");
+    const catVal = catSelect ? catSelect.value : "Lips";
+    const fresh = getDefaultShadesForCategory(catVal, "", CATEGORY_BG[catVal]);
+    draftList.length = 0;
+    cloneDraftShades(fresh).forEach(item => draftList.push(item));
+    renderShadeEditorUI(containerId, prefix, draftList);
+  };
+}
+
+function refreshOwnerButtons() {
+  const btn = $("#ownerStudioBtn");
+  const hdrBtn = $("#hdrOwnerBtn");
+  const hdrLabel = $("#hdrOwnerLabel");
+  const lockBtn = $("#lockOwnerBtn");
+  if (ownerUnlocked) {
+    if (btn) {
+      btn.textContent = "🔓 Owner Studio (Unlocked)";
+      btn.classList.add("unlocked");
+    }
+    if (hdrBtn) hdrBtn.classList.add("unlocked");
+    if (hdrLabel) hdrLabel.textContent = "Owner (Open)";
+    if (lockBtn) lockBtn.style.display = "inline-block";
+  } else {
+    if (btn) {
+      btn.textContent = "🔐 Owner Studio";
+      btn.classList.remove("unlocked");
+    }
+    if (hdrBtn) hdrBtn.classList.remove("unlocked");
+    if (hdrLabel) hdrLabel.textContent = "Owner Studio";
+    if (lockBtn) lockBtn.style.display = "none";
+  }
+}
+
+function renderAllProductsManagerList() {
+  const filterVal = ($("#mgrSearchInput").value || "").trim().toLowerCase();
+  const customTotal = PRODUCTS.filter(p => p.isCustom).length;
+  const disabledTotal = PRODUCTS.filter(p => isProductDisabled(p)).length;
+  $("#allProdCount").textContent = PRODUCTS.length;
+  $("#customProdCount").textContent = customTotal;
+  $("#disabledProdCount").textContent = disabledTotal;
+
+  const filtered = PRODUCTS.filter(p => {
+    if (!filterVal) return true;
+    const statusLabel = isProductDisabled(p) ? "disabled" : (p.stockStatus || "in_stock");
+    return `${p.n} ${p.c} ${p.nav} ${p.tag} ${statusLabel} ${p.isCustom ? "custom" : "catalog"}`.toLowerCase().includes(filterVal);
+  });
+
+  if (!filtered.length) {
+    $("#allProdList").innerHTML = `<p style="margin:0;font-size:.84rem;color:var(--mute)">No matching products found.</p>`;
+    return;
+  }
+
+  $("#allProdList").innerHTML = filtered.map(prod => {
+    const dis = isProductDisabled(prod);
+    const activeShadesCnt = prod.shades.filter(s => !s.disabled).length;
+    return `
+      <div class="custom-prod-row">
+        <div class="custom-prod-left">
+          <div class="custom-prod-thumb" style="background:${prod.bg || "#ffe3ec"}">${renderVisual(prod, "custom-thumb-img")}</div>
+          <div>
+            <strong>${prod.n}</strong>
+            <span style="font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:5px;background:${prod.isCustom ? "var(--soft-pink)" : "var(--bg)"};color:${prod.isCustom ? "var(--pink)" : "var(--mute)"}">${prod.isCustom ? "Custom" : "Catalog"}</span>
+            ${dis ? `<span class="stock-chip stock-out" style="display:inline-flex;margin-left:4px">Disabled</span>` : ""}
+            <div style="color:var(--mute);font-size:.78rem">${prod.c} · ${inr(prod.p)} <span style="text-decoration:line-through">${inr(prod.mrp)}</span> · ${activeShadesCnt}/${prod.shades.length} shades active</div>
+          </div>
+        </div>
+        <div class="prod-row-btns">
+          <button type="button" class="edit-prod-btn" data-edit-prod="${prod.id}">✏️ Edit</button>
+          <button type="button" class="dup-prod-btn" data-dup-prod="${prod.id}">Duplicate</button>
+          ${prod.isCustom ? `<button type="button" class="del-custom-btn" data-del-custom="${prod.id}">Delete</button>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function populateEditProductForm() {
+  const card = $("#editProdCard");
+  if (!editingProductId) {
+    card.style.display = "none";
+    return;
+  }
+  const prod = PRODUCTS.find(p => p.id === editingProductId);
+  if (!prod) {
+    editingProductId = null;
+    card.style.display = "none";
+    return;
+  }
+  card.style.display = "block";
+  $("#editTargetName").textContent = `${prod.n} (${prod.isCustom ? "Custom" : "Catalog"})`;
+  $("#epName").value = prod.n || "";
+  $("#epCat").value = prod.c || "Lips";
+  $("#epNav").value = prod.nav || "Makeup";
+  $("#epPrice").value = prod.p || "";
+  $("#epMrp").value = prod.mrp || "";
+  $("#epOfferLabel").value = prod.offerLabel || "";
+  $("#epStockStatus").value = prod.stockStatus || (prod.disabled ? "out_of_stock" : "in_stock");
+  $("#epBadgeStyle").value = prod.badgeStyle || "auto";
+  $("#epRating").value = prod.r || 4.5;
+  $("#epReviews").value = prod.rev || 0;
+  $("#epShadeTag").value = prod.tag || "";
+  $("#epDesc").value = prod.d || "";
+  $("#epBest").checked = !!prod.best;
+  $("#epDisabled").checked = isProductDisabled(prod);
+  $("#epImgFile").value = "";
+  $("#epImgUrl").value = (!editProdImageDataUrl && prod.img && !String(prod.img).startsWith("data:")) ? prod.img : "";
+  $("#epErrMsg").textContent = "";
+  $("#epOkMsg").textContent = "";
+
+  epDraftShades = cloneDraftShades(prod.shades);
+  renderShadeEditorUI("#epShadeEditor", "ep", epDraftShades);
+  updateEditImagePreview(prod);
+}
+
+function updateEditImagePreview(prod) {
+  const box = $("#epImgPreviewBox");
+  const urlVal = $("#epImgUrl").value.trim();
+  const activeSrc = editClearPhotoFlag ? "" : (editProdImageDataUrl || urlVal || (prod && prod.img) || "");
+  if (activeSrc) {
+    box.innerHTML = `<img src="${activeSrc}" alt="Edit Preview" onerror="this.parentElement.innerHTML='<span>Invalid or unreachable image URL</span>'">`;
+  } else {
+    const cat = $("#epCat").value || "Lips";
+    const emo = (prod && prod.e) || CATEGORY_EMOJI[cat] || "✨";
+    box.innerHTML = `<span style="font-size:2.4rem">${emo}</span><span style="margin-left:8px">Using Emoji (${emo})</span>`;
+  }
+}
+
+function updateImagePreview() {
+  const urlVal = $("#npImgUrl").value.trim();
+  const src = uploadedImageDataUrl || urlVal;
+  const box = $("#npImgPreviewBox");
+  if (!src) {
+    box.innerHTML = `<span>Live Image Preview (Upload file or paste URL)</span>`;
+    return;
+  }
+  box.innerHTML = `<img src="${src}" alt="Preview" onerror="this.parentElement.innerHTML='<span>Invalid or unreachable image URL</span>'">`;
+}
+
+function compressImageFile(file, callback) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 900;
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        if (width > height) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, width, height);
+      callback(canvas.toDataURL("image/jpeg", 0.82));
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function openOwnerModal() {
+  $("#ownerModalOverlay").classList.add("open");
+  $("#ownerModalOverlay").setAttribute("aria-hidden", "false");
+  $("#ownerLoginErr").textContent = "";
+  $("#npErrMsg").textContent = "";
+  $("#npOkMsg").textContent = "";
+  $("#epErrMsg").textContent = "";
+  $("#epOkMsg").textContent = "";
+  $("#pinOkMsg").textContent = "";
+
+  if (ownerUnlocked) {
+    $("#ownerLoginBox").style.display = "none";
+    $("#ownerStudioPanel").style.display = "block";
+    renderShadeEditorUI("#npShadeEditor", "np", npDraftShades);
+    populateEditProductForm();
+    renderAllProductsManagerList();
+  } else {
+    $("#ownerLoginBox").style.display = "block";
+    $("#ownerStudioPanel").style.display = "none";
+    $("#ownerPinInput").value = "";
+    setTimeout(() => $("#ownerPinInput").focus(), 60);
+  }
+}
+
+function closeOwnerModal() {
+  $("#ownerModalOverlay").classList.remove("open");
+  $("#ownerModalOverlay").setAttribute("aria-hidden", "true");
+}
+
+function lockOwnerMode() {
+  ownerUnlocked = false;
+  editingProductId = null;
+  editProdImageDataUrl = "";
+  editClearPhotoFlag = false;
+  refreshOwnerButtons();
+  renderGrid();
+  if (currentProductId) renderDetailPage();
+  $("#ownerStudioPanel").style.display = "none";
+  $("#editProdCard").style.display = "none";
+  $("#ownerLoginBox").style.display = "block";
+  $("#ownerPinInput").type = "password";
+  $("#togglePinVisBtn").textContent = "Show PIN";
+  $("#ownerPinInput").value = "";
+}
+
+if ($("#hdrOwnerBtn")) $("#hdrOwnerBtn").onclick = openOwnerModal;
+$("#ownerStudioBtn").onclick = openOwnerModal;
+$("#lockOwnerBtn").onclick = lockOwnerMode;
+$("#studioLockBtn").onclick = lockOwnerMode;
+$("#closeOwnerModalBtn").onclick = closeOwnerModal;
+$("#ownerModalOverlay").addEventListener("click", e => {
+  if (e.target.id === "ownerModalOverlay") closeOwnerModal();
+});
+$("#togglePinVisBtn").onclick = () => {
+  const inp = $("#ownerPinInput");
+  const isPass = inp.type === "password";
+  inp.type = isPass ? "text" : "password";
+  $("#togglePinVisBtn").textContent = isPass ? "Hide PIN" : "Show PIN";
+};
+
+$("#ownerPinInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") $("#ownerLoginBtn").click();
+});
+
+$("#ownerLoginBtn").onclick = () => {
+  const entered = ($("#ownerPinInput").value || "").trim();
+  const expected = String(getOwnerPin()).trim();
+  if (entered && entered === expected) {
+    ownerUnlocked = true;
+    $("#ownerLoginErr").textContent = "";
+    $("#ownerPinInput").value = "";
+    refreshOwnerButtons();
+    renderGrid();
+    $("#ownerLoginBox").style.display = "none";
+    $("#ownerStudioPanel").style.display = "block";
+    renderShadeEditorUI("#npShadeEditor", "np", npDraftShades);
+    populateEditProductForm();
+    renderAllProductsManagerList();
+  } else {
+    $("#ownerLoginErr").textContent = "Invalid Owner PIN. Default PIN is 2026.";
+  }
+};
+
+// Delegate interactions inside the two Shade & Color Editors (presets, inline edits, toggle, remove)
+document.addEventListener("input", e => {
+  const t = e.target;
+  const resolveEntry = attr => {
+    const raw = t.getAttribute(attr);
+    if (!raw) return null;
+    const [prefix, idxStr] = raw.split("__");
+    const list = prefix === "np" ? npDraftShades : epDraftShades;
+    const idx = Number(idxStr);
+    return list[idx] ? { list, idx, item: list[idx] } : null;
+  };
+
+  const nameCtx = resolveEntry("data-sh-name");
+  if (nameCtx) {
+    nameCtx.item.name = t.value;
+    return;
+  }
+  const finishCtx = resolveEntry("data-sh-finish");
+  if (finishCtx) {
+    finishCtx.item.finish = t.value;
+    return;
+  }
+  const colorCtx = resolveEntry("data-sh-color");
+  if (colorCtx) {
+    colorCtx.item.hex = normalizeHex(t.value, colorCtx.item.hex);
+    const hexSpan = t.closest(".shade-item-row")?.querySelector("span[style*='monospace']");
+    if (hexSpan) hexSpan.textContent = colorCtx.item.hex;
+  }
+});
+
+document.addEventListener("click", e => {
+  const t = e.target;
+
+  const presetBtn = t.closest("[data-shade-preset]");
+  if (presetBtn) {
+    const [prefix, idxStr] = presetBtn.dataset.shadePreset.split("__");
+    const pr = COLOR_PRESETS[Number(idxStr)];
+    if (!pr) return;
+    const nameInp = $(`#${prefix}NewShadeName`);
+    const finishInp = $(`#${prefix}NewShadeFinish`);
+    const colorInp = $(`#${prefix}NewShadeColor`);
+    const hexInp = $(`#${prefix}NewShadeHex`);
+    if (nameInp) nameInp.value = pr.name;
+    if (finishInp) finishInp.value = pr.finish;
+    if (colorInp) colorInp.value = pr.hex;
+    if (hexInp) hexInp.value = pr.hex;
+    return;
+  }
+
+  const toggleBtn = t.closest("[data-sh-toggle]");
+  if (toggleBtn) {
+    const [prefix, idxStr] = toggleBtn.dataset.shToggle.split("__");
+    const list = prefix === "np" ? npDraftShades : epDraftShades;
+    const idx = Number(idxStr);
+    if (list[idx]) {
+      list[idx].disabled = !list[idx].disabled;
+      renderShadeEditorUI(prefix === "np" ? "#npShadeEditor" : "#epShadeEditor", prefix, list);
+    }
+    return;
+  }
+
+  const rmBtn = t.closest("[data-sh-rm]");
+  if (rmBtn) {
+    const [prefix, idxStr] = rmBtn.dataset.shRm.split("__");
+    const list = prefix === "np" ? npDraftShades : epDraftShades;
+    const idx = Number(idxStr);
+    if (list[idx]) {
+      list.splice(idx, 1);
+      renderShadeEditorUI(prefix === "np" ? "#npShadeEditor" : "#epShadeEditor", prefix, list);
+    }
+  }
+});
+
+$("#npImgFile").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) {
+    uploadedImageDataUrl = "";
+    updateImagePreview();
+    return;
+  }
+  compressImageFile(file, dataUrl => {
+    uploadedImageDataUrl = dataUrl;
+    $("#npImgUrl").value = "";
+    updateImagePreview();
+  });
+});
+
+$("#npImgUrl").addEventListener("input", () => {
+  if ($("#npImgUrl").value.trim()) {
+    uploadedImageDataUrl = "";
+    $("#npImgFile").value = "";
+  }
+  updateImagePreview();
+});
+
+$("#npStockStatus").addEventListener("change", () => {
+  if ($("#npStockStatus").value === "out_of_stock") {
+    $("#npDisabled").checked = true;
+  }
+});
+
+$("#saveNewProdBtn").onclick = () => {
+  if (!ownerUnlocked) return;
+  const n = $("#npName").value.trim();
+  const c = $("#npCat").value;
+  const nav = $("#npNav").value;
+  const p = Number($("#npPrice").value);
+  const mrp = Number($("#npMrp").value);
+  const offerLabel = $("#npOfferLabel").value.trim();
+  const stockStatus = $("#npStockStatus").value;
+  const badgeStyle = $("#npBadgeStyle").value;
+  const r = Math.min(5, Math.max(1, Number($("#npRating").value) || 4.7));
+  const rev = Math.max(0, Number($("#npReviews").value) || 1);
+  const cleanShades = npDraftShades
+    .map((s, i) => ({
+      id: s.id || `np-${Date.now()}-${i}`,
+      name: String(s.name || "").trim(),
+      finish: String(s.finish || "").trim() || "Signature Finish",
+      hex: normalizeHex(s.hex, SWATCH_PALETTE[i % SWATCH_PALETTE.length]),
+      disabled: !!s.disabled
+    }))
+    .filter(s => s.name);
+  const tag = $("#npShadeTag").value.trim() || (cleanShades.length ? `${cleanShades.length} Shades` : "New Arrival");
+  const d = $("#npDesc").value.trim() || `${n} curated for Aditya Cosmetic.`;
+  const best = $("#npBest").checked || badgeStyle === "bestseller";
+  const disabled = $("#npDisabled").checked || stockStatus === "out_of_stock";
+  const img = uploadedImageDataUrl || $("#npImgUrl").value.trim();
+
+  if (!n || !p || p <= 0 || !mrp || mrp <= 0) {
+    $("#npErrMsg").textContent = "Please enter Product Name, valid Selling Price (₹), and MRP (₹).";
+    $("#npOkMsg").textContent = "";
+    return;
+  }
+
+  $("#npErrMsg").textContent = "";
+  const newId = Date.now();
+  const newProd = {
+    id: newId,
+    n,
+    c,
+    nav,
+    p,
+    mrp: Math.max(p, mrp),
+    r,
+    rev,
+    tag,
+    offerLabel,
+    stockStatus: disabled ? "out_of_stock" : stockStatus,
+    badgeStyle,
+    e: CATEGORY_EMOJI[c] || "✨",
+    bg: CATEGORY_BG[c] || "#ffe3ec",
+    best,
+    disabled,
+    d,
+    img,
+    customShades: cleanShades.length ? cleanShades : null,
+    customShadeNames: null,
+    isCustom: true
+  };
+  attachShadesToProduct(newProd);
+  PRODUCTS.unshift(newProd);
+  saveCustomProducts();
+
+  renderGrid();
+  renderAllProductsManagerList();
+
+  $("#npName").value = "";
+  $("#npPrice").value = "";
+  $("#npMrp").value = "";
+  $("#npOfferLabel").value = "";
+  $("#npStockStatus").value = "in_stock";
+  $("#npBadgeStyle").value = "auto";
+  $("#npShadeTag").value = "";
+  $("#npDesc").value = "";
+  $("#npImgFile").value = "";
+  $("#npImgUrl").value = "";
+  $("#npBest").checked = false;
+  $("#npDisabled").checked = false;
+  uploadedImageDataUrl = "";
+  npDraftShades = cloneDraftShades(getDefaultShadesForCategory(c, "", CATEGORY_BG[c]));
+  renderShadeEditorUI("#npShadeEditor", "np", npDraftShades);
+  updateImagePreview();
+  $("#npOkMsg").textContent = `Added "${n}" to your storefront!`;
+};
+
+$("#cancelEditProdBtn").onclick = () => {
+  editingProductId = null;
+  editProdImageDataUrl = "";
+  editClearPhotoFlag = false;
+  populateEditProductForm();
+};
+
+$("#epImgFile").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) {
+    editProdImageDataUrl = "";
+    updateEditImagePreview(PRODUCTS.find(p => p.id === editingProductId));
+    return;
+  }
+  compressImageFile(file, dataUrl => {
+    editProdImageDataUrl = dataUrl;
+    editClearPhotoFlag = false;
+    $("#epImgUrl").value = "";
+    updateEditImagePreview(PRODUCTS.find(p => p.id === editingProductId));
+  });
+});
+
+$("#epImgUrl").addEventListener("input", () => {
+  if ($("#epImgUrl").value.trim()) {
+    editProdImageDataUrl = "";
+    editClearPhotoFlag = false;
+    $("#epImgFile").value = "";
+  }
+  updateEditImagePreview(PRODUCTS.find(p => p.id === editingProductId));
+});
+
+$("#epCat").addEventListener("change", () => {
+  updateEditImagePreview(PRODUCTS.find(p => p.id === editingProductId));
+});
+
+$("#epStockStatus").addEventListener("change", () => {
+  if ($("#epStockStatus").value === "out_of_stock") {
+    $("#epDisabled").checked = true;
+  } else if ($("#epDisabled").checked) {
+    $("#epDisabled").checked = false;
+  }
+});
+
+$("#epDisabled").addEventListener("change", () => {
+  if ($("#epDisabled").checked) {
+    $("#epStockStatus").value = "out_of_stock";
+  } else if ($("#epStockStatus").value === "out_of_stock") {
+    $("#epStockStatus").value = "in_stock";
+  }
+});
+
+$("#clearEpPhotoBtn").onclick = () => {
+  editClearPhotoFlag = true;
+  editProdImageDataUrl = "";
+  $("#epImgFile").value = "";
+  $("#epImgUrl").value = "";
+  updateEditImagePreview(PRODUCTS.find(p => p.id === editingProductId));
+};
+
+$("#saveEditProdBtn").onclick = () => {
+  if (!ownerUnlocked || !editingProductId) return;
+  const prod = PRODUCTS.find(p => p.id === editingProductId);
+  if (!prod) return;
+
+  const n = $("#epName").value.trim();
+  const c = $("#epCat").value;
+  const nav = $("#epNav").value;
+  const p = Number($("#epPrice").value);
+  const mrp = Number($("#epMrp").value);
+  const offerLabel = $("#epOfferLabel").value.trim();
+  const stockStatus = $("#epStockStatus").value;
+  const badgeStyle = $("#epBadgeStyle").value;
+  const r = Math.min(5, Math.max(1, Number($("#epRating").value) || prod.r || 4.5));
+  const rev = Math.max(0, Number($("#epReviews").value) || 0);
+  const cleanShades = epDraftShades
+    .map((s, i) => ({
+      id: s.id || `${prod.id}-sh-${i}`,
+      name: String(s.name || "").trim(),
+      finish: String(s.finish || "").trim() || "Signature Finish",
+      hex: normalizeHex(s.hex, SWATCH_PALETTE[i % SWATCH_PALETTE.length]),
+      disabled: !!s.disabled
+    }))
+    .filter(s => s.name);
+  const tag = $("#epShadeTag").value.trim() || (cleanShades.length ? `${cleanShades.length} Shades` : prod.tag);
+  const d = $("#epDesc").value.trim() || prod.d;
+  const best = $("#epBest").checked || badgeStyle === "bestseller";
+  const disabled = $("#epDisabled").checked || stockStatus === "out_of_stock";
+  const urlVal = $("#epImgUrl").value.trim();
+
+  if (!n || !p || p <= 0 || !mrp || mrp <= 0) {
+    $("#epErrMsg").textContent = "Please enter a valid Product Name, Selling Price (₹), and MRP (₹).";
+    $("#epOkMsg").textContent = "";
+    return;
+  }
+
+  $("#epErrMsg").textContent = "";
+  prod.n = n;
+  prod.c = c;
+  prod.nav = nav;
+  prod.p = p;
+  prod.mrp = Math.max(p, mrp);
+  prod.offerLabel = offerLabel;
+  prod.stockStatus = disabled ? "out_of_stock" : stockStatus;
+  prod.badgeStyle = badgeStyle;
+  prod.r = r;
+  prod.rev = rev;
+  prod.tag = tag;
+  prod.customShades = cleanShades.length ? cleanShades : null;
+  prod.customShadeNames = null;
+  prod.d = d;
+  prod.best = best;
+  prod.disabled = disabled;
+  prod.e = prod.e || CATEGORY_EMOJI[c] || "✨";
+  prod.bg = CATEGORY_BG[c] || prod.bg || "#ffe3ec";
+
+  if (editClearPhotoFlag) {
+    prod.img = "";
+  } else if (editProdImageDataUrl) {
+    prod.img = editProdImageDataUrl;
+  } else if (urlVal) {
+    prod.img = urlVal;
+  }
+
+  persistProduct(prod);
+
+  renderGrid();
+  renderBag();
+  renderAllProductsManagerList();
+  if (currentProductId === prod.id) {
+    renderDetailPage();
+  }
+  $("#epOkMsg").textContent = `Saved changes for "${n}"!`;
+};
+
+$("#mgrSearchInput").addEventListener("input", renderAllProductsManagerList);
+
+$("#resetOverridesBtn").onclick = () => {
+  if (!ownerUnlocked) return;
+  clearProductOverrides();
+  window.location.reload();
+};
+
+document.addEventListener("click", e => {
+  const editBtn = e.target.closest("[data-edit-prod]");
+  if (editBtn && ownerUnlocked) {
+    const targetId = Number(editBtn.dataset.editProd);
+    editingProductId = targetId;
+    editProdImageDataUrl = "";
+    editClearPhotoFlag = false;
+    populateEditProductForm();
+    $("#editProdCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
+
+  const dupBtn = e.target.closest("[data-dup-prod]");
+  if (dupBtn && ownerUnlocked) {
+    const srcProd = PRODUCTS.find(item => item.id === Number(dupBtn.dataset.dupProd));
+    if (srcProd) {
+      const copyId = Date.now();
+      const copied = {
+        ...serializeProductData(srcProd),
+        id: copyId,
+        n: `${srcProd.n} (Copy)`,
+        customShades: cloneDraftShades(srcProd.shades),
+        isCustom: true
+      };
+      attachShadesToProduct(copied);
+      PRODUCTS.unshift(copied);
+      saveCustomProducts();
+      renderGrid();
+      renderAllProductsManagerList();
+      editingProductId = copyId;
+      editProdImageDataUrl = "";
+      editClearPhotoFlag = false;
+      populateEditProductForm();
+      $("#epOkMsg").textContent = `Duplicated "${srcProd.n}" as a new editable product.`;
+    }
+    return;
+  }
+
+  const delBtn = e.target.closest("[data-del-custom]");
+  if (delBtn && ownerUnlocked) {
+    const delId = Number(delBtn.dataset.delCustom);
+    const idx = PRODUCTS.findIndex(item => item.id === delId && item.isCustom);
+    if (idx !== -1) {
+      PRODUCTS.splice(idx, 1);
+      if (editingProductId === delId) {
+        editingProductId = null;
+        populateEditProductForm();
+      }
+      wishlist = wishlist.filter(id => id !== delId);
+      Object.keys(cart).forEach(k => {
+        if (String(k).startsWith(`${delId}__`)) delete cart[k];
+      });
+      saveCustomProducts();
+      saveState();
+      renderNavAndBubbles();
+      renderGrid();
+      renderBag();
+      renderAllProductsManagerList();
+      if (currentProductId === delId) backToStore();
+    }
+  }
+});
+
+$("#updatePinBtn").onclick = () => {
+  if (!ownerUnlocked) return;
+  const nextPin = $("#newOwnerPin").value.trim();
+  if (nextPin.length < 4) {
+    $("#pinOkMsg").style.color = "#d93025";
+    $("#pinOkMsg").textContent = "New PIN must be at least 4 characters.";
+    return;
+  }
+  setOwnerPin(nextPin);
+  $("#newOwnerPin").value = "";
+  $("#pinOkMsg").style.color = "var(--ok)";
+  $("#pinOkMsg").textContent = "Owner PIN updated successfully!";
+};
+
+refreshOwnerButtons();
 renderNavAndBubbles();
 renderGrid();
 renderBag();
+syncViewWithHash();
 </script>
 </body>
-</html>
+</htm>
