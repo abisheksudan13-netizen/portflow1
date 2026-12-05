@@ -715,6 +715,7 @@ footer strong{color:var(--pink)}
   color:var(--pink);
 }
 .chip-action.solid{background:var(--pink);color:#fff}
+.chip-action.wa-ss{background:#25d366;color:#052e16;border-color:#1fb858}
 
 /* Delivery Form */
 .fld{margin-bottom:10px}
@@ -777,7 +778,7 @@ footer strong{color:var(--pink)}
 
 <!-- Top Announcement Strip -->
 <div class="promo-strip">
-  BEAUTY BONANZA | Extra 10% Off on Orders Above ₹999 • Free Shipping Across Jammu &amp; India • Confirm Order on WhatsApp
+  BEAUTY BONANZA | Extra 10% Off on Orders Above ₹999 • Free Shipping Across Jammu &amp; India • WhatsApp Support: +91 9797787911
 </div>
 
 <!-- Sticky Header -->
@@ -812,7 +813,7 @@ footer strong{color:var(--pink)}
     <div class="hero-copy">
       <span class="hero-pill">The Pink Beauty Edit</span>
       <h1>Up to 35% Off on Bestsellers &amp; Bridal Glam</h1>
-      <p>100% authentic makeup, skincare &amp; luxury fragrances in Jammu. Pick your favourites, choose UPI or COD, and confirm instantly on WhatsApp.</p>
+      <p>100% authentic makeup, skincare &amp; luxury fragrances in Jammu. Pick your favourites, pay via UPI or COD, and send your order &amp; payment screenshot on WhatsApp (+91 9797787911).</p>
       <div class="hero-ctas">
         <button type="button" class="btn-pink" id="ctaBestsellers">Shop Bestsellers</button>
         <button type="button" class="btn-white" id="ctaBridal">Bridal Trousseau</button>
@@ -861,7 +862,7 @@ footer strong{color:var(--pink)}
 </div>
 
 <footer>
-  <strong>ADITYA COSMETIC</strong> · Jammu · 100% Authentic Beauty Products · Orders &amp; Payments Confirmed on WhatsApp
+  <strong>ADITYA COSMETIC</strong> · Jammu · 100% Authentic Beauty Products · WhatsApp Orders &amp; Payment Screenshots: <strong>+91 9797787911</strong>
 </footer>
 
 <!-- Slide-Over Bag, Payment & WhatsApp Drawer -->
@@ -902,14 +903,14 @@ footer strong{color:var(--pink)}
 
       <!-- Step 2: Delivery Details -->
       <div class="d-card">
-        <div class="d-card-title"><span>Step 2 · Delivery Details</span></div>
+        <div class="d-card-title"><span>Step 2 · Customer &amp; Delivery Details</span></div>
         <div class="fld">
           <label for="custName">Full Name *</label>
           <input id="custName" placeholder="Enter your full name" autocomplete="name">
         </div>
         <div class="fld">
-          <label for="custPhone">10-Digit Mobile Number *</label>
-          <input id="custPhone" type="tel" placeholder="e.g. 9876543210" autocomplete="tel">
+          <label for="custPhone">Your 10-Digit WhatsApp Number *</label>
+          <input id="custPhone" type="tel" placeholder="e.g. 9876543210 (for order updates)" autocomplete="tel">
         </div>
         <div class="fld" style="margin-bottom:0">
           <label for="custAddr">Delivery Address (Jammu / Pan-India) *</label>
@@ -919,17 +920,17 @@ footer strong{color:var(--pink)}
 
       <!-- Step 3: Confirm Payment & Send on WhatsApp -->
       <div class="d-card" style="margin-bottom:0">
-        <div class="d-card-title"><span>Step 3 · Confirm &amp; Send on WhatsApp</span></div>
+        <div class="d-card-title"><span>Step 3 · Auto-Send Order to WhatsApp</span></div>
         <div class="err-msg" id="errMsg"></div>
         <button type="button" class="wa-cta" id="sendWaBtn">
-          💬 Confirm Payment &amp; Send on WhatsApp
+          💬 Confirm Order &amp; Send to +91 9797787911
         </button>
 
         <div class="confirm-banner" id="confirmBanner">
           <strong id="confHead">Order #AC000000 Ready!</strong>
           <div id="confSub" style="color:var(--mute);margin-bottom:8px"></div>
           <button type="button" class="chip-action solid" id="copyOrderBtn">Copy Order Message</button>
-          <a class="chip-action" id="reopenWaLink" href="#" target="_blank" rel="noopener">Open WhatsApp Again</a>
+          <a class="chip-action wa-ss" id="reopenWaLink" href="#" target="_blank" rel="noopener">Open WhatsApp &amp; Send Screenshot</a>
         </div>
       </div>
     </div>
@@ -937,12 +938,12 @@ footer strong{color:var(--pink)}
 </div>
 
 <script>
-// ====== EDIT THESE: SHOP OWNER CONFIGURATION ======
+// ====== SHOP OWNER CONFIGURATION ======
 const SHOP = {
-  whatsapp: "919999999999",       // Country code + 10-digit WhatsApp number (no + or spaces)
-  upiId: "yourshop@upi",          // Your UPI ID for GPay / PhonePe / Paytm
+  whatsapp: "919797787911",       // Store WhatsApp number: +91 9797787911
+  upiId: "9797787911@upi",        // UPI ID (update if your UPI handle differs)
   upiName: "Aditya Cosmetic",     // Payee display name
-  bank: "A/C Name: Aditya Cosmetic | A/C No: 0000000000 | IFSC: ABCD0000000",
+  bank: "A/C Name: Aditya Cosmetic | UPI/PhonePe/GPay: 9797787911",
   cod: 30                         // Extra Cash on Delivery charge in ₹ (set 0 for free COD)
 };
 
@@ -1134,6 +1135,9 @@ function updatePaymentUI() {
   $("#codFeeTxt").textContent = inr(codFee);
   $("#grandTot").textContent = inr(grandTotal);
 
+  const ssMsg = `Hi Aditya Cosmetic! Here is my payment screenshot of ${inr(grandTotal)} for my order.`;
+  const ssWaUrl = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(ssMsg)}`;
+
   let html = "";
   if (pm.startsWith("UPI")) {
     const upiLink = `upi://pay?pa=${encodeURIComponent(SHOP.upiId)}&pn=${encodeURIComponent(SHOP.upiName)}&am=${grandTotal}&cu=INR`;
@@ -1146,15 +1150,17 @@ function updatePaymentUI() {
           <div style="font-weight:800;color:var(--pink);margin:2px 0">${SHOP.upiId}</div>
           <a class="chip-action solid" href="${upiLink}">Open UPI App</a>
           <button type="button" class="chip-action" id="copyUpiBtn">Copy UPI ID</button>
+          <a class="chip-action wa-ss" href="${ssWaUrl}" target="_blank" rel="noopener">📸 Send Screenshot on WhatsApp</a>
         </div>
       </div>
-      <div style="color:var(--mute);font-size:.78rem;margin-top:8px">Scan QR or tap Open UPI App, then confirm below &amp; attach your payment screenshot on WhatsApp.</div>
+      <div style="color:var(--mute);font-size:.78rem;margin-top:8px">After paying, fill your details below &amp; tap <b>Confirm Order</b> to auto-send your order &amp; payment screenshot to <b>+91 9797787911</b>.</div>
     `;
   } else if (pm === "Bank Transfer") {
     html = `
       <div style="font-weight:600;margin-bottom:4px">${SHOP.bank}</div>
-      <button type="button" class="chip-action" id="copyBankBtn">Copy Bank Details</button>
-      <div style="color:var(--mute);font-size:.78rem;margin-top:6px">Transfer <b>${inr(grandTotal)}</b> and share the receipt on WhatsApp.</div>
+      <button type="button" class="chip-action" id="copyBankBtn">Copy Details</button>
+      <a class="chip-action wa-ss" href="${ssWaUrl}" target="_blank" rel="noopener">📸 Send Screenshot on WhatsApp</a>
+      <div style="color:var(--mute);font-size:.78rem;margin-top:6px">Transfer <b>${inr(grandTotal)}</b> and share the receipt on WhatsApp (+91 9797787911).</div>
     `;
   } else {
     html = `Pay <b>${inr(grandTotal)}</b> in cash upon doorstep delivery.${SHOP.cod ? ` Includes ${inr(SHOP.cod)} COD handling fee.` : ""}`;
@@ -1319,7 +1325,7 @@ $("#q").oninput = e => { searchTerm = e.target.value.trim().toLowerCase(); rende
 $("#sortSel").onchange = e => { sortBy = e.target.value; renderGrid(); };
 document.querySelectorAll('input[name="pm"]').forEach(r => r.onchange = updatePaymentUI);
 
-// Step 3: Confirm Payment & Send on WhatsApp
+// Step 3: Confirm Payment & Auto-Send Order on WhatsApp to +91 9797787911
 $("#sendWaBtn").onclick = () => {
   const ids = getValidCartIds();
   const name = $("#custName").value.trim();
@@ -1332,13 +1338,13 @@ $("#sendWaBtn").onclick = () => {
     return;
   }
   if (!name || !/^\+?[0-9\s-]{10,15}$/.test(phone) || !addr) {
-    err.textContent = "Please enter your full name, valid 10-digit mobile number, and delivery address.";
+    err.textContent = "Please enter your full name, valid 10-digit WhatsApp number, and delivery address.";
     return;
   }
   err.textContent = "";
 
   const orderId = "AC" + Date.now().toString().slice(-6);
-  const { mrpSum, sellSum, discount, codFee, grandTotal, pm } = calcTotals();
+  const { mrpSum, discount, codFee, grandTotal, pm } = calcTotals();
 
   const itemLines = ids.map(id => {
     const p = PRODUCTS.find(x => x.id == id);
@@ -1346,14 +1352,15 @@ $("#sendWaBtn").onclick = () => {
   });
 
   const payStatus = pm.startsWith("UPI")
-    ? "UPI Payment (Attaching payment screenshot)"
+    ? "UPI Payment (Attaching payment screenshot below)"
     : pm === "Bank Transfer"
-      ? "Bank Transfer (Attaching payment receipt)"
+      ? "Bank Transfer (Attaching payment screenshot below)"
       : "Cash on Delivery (Pay on arrival)";
 
   lastOrderMsg = [
-    `*ADITYA COSMETIC — ORDER #${orderId}*`,
+    `*ADITYA COSMETIC — NEW ORDER #${orderId}*`,
     ``,
+    `*Items Ordered:*`,
     ...itemLines,
     ``,
     `Total MRP: ${inr(mrpSum)}`,
@@ -1363,19 +1370,19 @@ $("#sendWaBtn").onclick = () => {
     `*Grand Total Payable: ${inr(grandTotal)}*`,
     ``,
     `*Payment Method:* ${pm}`,
-    `*Payment Note:* ${payStatus}`,
+    `*Payment Status:* ${payStatus}`,
     ``,
-    `*Delivery Details:*`,
+    `*Customer Details:*`,
     `Name: ${name}`,
-    `Phone: ${phone}`,
-    `Address: ${addr}`,
+    `Customer WhatsApp No: ${phone}`,
+    `Delivery Address: ${addr}`,
     ``,
-    `Please confirm my order on WhatsApp!`
+    `Please confirm my order! (Sending payment screenshot in this chat)`
   ].join("\n");
 
   const waUrl = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(lastOrderMsg)}`;
-  $("#confHead").textContent = `Order #${orderId} Ready for WhatsApp!`;
-  $("#confSub").textContent = `Total: ${inr(grandTotal)} via ${pm}. If WhatsApp didn't launch automatically, tap below.`;
+  $("#confHead").textContent = `Order #${orderId} Sent to WhatsApp (+91 9797787911)!`;
+  $("#confSub").textContent = `From Customer No: ${phone} • Total: ${inr(grandTotal)} (${pm}). Attach your payment screenshot in the WhatsApp chat!`;
   $("#reopenWaLink").href = waUrl;
   $("#confirmBanner").classList.add("show");
 
