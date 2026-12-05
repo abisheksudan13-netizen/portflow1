@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aditya Cosmetic — Beauty, Makeup &amp; Skincare Store</title>
+<title>Aditya Cosmetic — Beauty, Makeup, Skincare &amp; Checkout Store</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -378,6 +378,35 @@ header{
 }
 .count-txt{font-size:.88rem;font-weight:600;color:var(--mute)}
 .count-txt b{color:var(--ink)}
+.toolbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.show-all-btn{
+  background:var(--soft-pink);
+  color:var(--pink);
+  border:1.5px solid var(--pink);
+  border-radius:7px;
+  padding:6px 12px;
+  font-size:.82rem;
+  font-weight:800;
+  transition:all .16s ease;
+}
+.show-all-btn:hover,.show-all-btn.is-all-active{
+  background:var(--pink);
+  color:#fff;
+}
+.list-toggle-all-btn{
+  background:var(--soft-pink);
+  color:var(--pink);
+  border:1px solid var(--pink);
+  border-radius:99px;
+  padding:3px 10px;
+  font-size:.72rem;
+  font-weight:800;
+  transition:all .15s ease;
+}
+.list-toggle-all-btn:hover,.list-toggle-all-btn.expanded{
+  background:var(--pink);
+  color:#fff;
+}
 .sort-box{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600}
 .sort-box select{
   padding:7px 12px;
@@ -631,8 +660,8 @@ header{
 }
 
 /* ====== DEDICATED PRODUCT DETAIL & SHADE SELECTOR PAGE ====== */
-.detail-view{display:none}
-.detail-view.active{display:block}
+.detail-view,.checkout-view{display:none}
+.detail-view.active,.checkout-view.active{display:block}
 .store-view.hidden{display:none}
 
 .detail-topbar{
@@ -815,6 +844,30 @@ header{
   border-radius:6px;
 }
 .detail-tax{font-size:.76rem;color:var(--mute);width:100%}
+
+/* Expanded Detail Specs & Tips Box */
+.detail-specs-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:10px;
+  margin-top:2px;
+}
+.detail-spec-card{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:.8rem;
+}
+.detail-spec-card b{
+  display:block;
+  font-size:.74rem;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--pink);
+  margin-bottom:3px;
+}
+.detail-spec-card span{color:var(--mute);font-weight:600}
 
 /* Interactive Shade Swatches Selector */
 .shade-selector-box{
@@ -1005,6 +1058,246 @@ header{
     color:#5eead4;
     border-color:#1f5c3b;
   }
+}
+
+/* ====== FULL CHECKOUT PAGE (#checkout) ====== */
+.checkout-hero{
+  background:linear-gradient(120deg,var(--soft-pink),var(--surface));
+  border:1.5px solid var(--pink-light);
+  border-radius:16px;
+  padding:20px 24px;
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+  box-shadow:var(--shadow);
+}
+.checkout-hero h1{
+  margin:0 0 4px;
+  font-size:clamp(1.35rem,2.6vw,1.85rem);
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.checkout-hero p{
+  margin:0;
+  color:var(--mute);
+  font-size:.88rem;
+  font-weight:500;
+}
+.checkout-steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-bottom:18px;
+}
+.co-step{
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:.78rem;
+  font-weight:800;
+  color:var(--mute);
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.co-step.active{
+  border-color:var(--pink);
+  background:var(--soft-pink);
+  color:var(--pink);
+}
+.co-step.done{
+  border-color:var(--ok);
+  background:var(--ok-bg);
+  color:var(--ok);
+}
+.checkout-layout{
+  display:grid;
+  grid-template-columns:1.25fr .95fr;
+  gap:20px;
+  align-items:start;
+}
+.co-col{display:flex;flex-direction:column;gap:16px}
+.co-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+.co-card-hdr{
+  font-size:.9rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--pink);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.ship-meter{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  margin-bottom:12px;
+}
+.ship-meter-txt{
+  font-size:.8rem;
+  font-weight:700;
+  margin-bottom:6px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+}
+.ship-bar{
+  height:7px;
+  border-radius:99px;
+  background:var(--line);
+  overflow:hidden;
+}
+.ship-bar-fill{
+  height:100%;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--pink),var(--ok));
+  transition:width .25s ease;
+}
+.co-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+.co-item:last-child{border-bottom:0;padding-bottom:0}
+.co-item-left{display:flex;align-items:center;gap:12px;min-width:0}
+.co-thumb{
+  width:56px;
+  height:56px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-size:1.7rem;
+  flex-shrink:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+.co-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.co-item-right{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:6px;
+  flex-shrink:0;
+}
+.promo-row{
+  display:flex;
+  gap:8px;
+  align-items:stretch;
+}
+.promo-row input{
+  flex:1;
+  padding:9px 12px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:.88rem;
+  font-weight:700;
+  text-transform:uppercase;
+}
+.promo-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+.promo-chip{
+  background:var(--soft-pink);
+  color:var(--pink);
+  border:1px dashed var(--pink);
+  border-radius:99px;
+  padding:3px 10px;
+  font-size:.73rem;
+  font-weight:800;
+}
+.promo-chip:hover{background:var(--pink);color:#fff}
+.slot-opts{display:grid;gap:8px}
+.slot-opt{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 12px;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  background:var(--bg);
+  cursor:pointer;
+  font-size:.86rem;
+}
+.slot-opt:has(input:checked){
+  border-color:var(--pink);
+  background:var(--soft-pink);
+}
+.slot-opt input{accent-color:var(--pink);margin-top:2px;flex-shrink:0}
+.slot-title{font-weight:700;color:var(--ink);display:block}
+.slot-sub{font-size:.76rem;color:var(--mute)}
+.slot-badge{font-size:.76rem;font-weight:800;color:var(--ok);white-space:nowrap}
+.checklist-box{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  margin-bottom:10px;
+  font-size:.8rem;
+  color:var(--mute);
+}
+.checklist-box div{margin-bottom:4px}
+.checklist-box div:last-child{margin-bottom:0}
+.history-item{
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  margin-bottom:8px;
+  font-size:.8rem;
+}
+.history-item:last-child{margin-bottom:0}
+.history-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-weight:800;
+  margin-bottom:3px;
+}
+.drawer-co-btn{
+  width:100%;
+  margin-top:8px;
+  background:var(--soft-pink);
+  color:var(--pink);
+  border:1.5px solid var(--pink);
+  border-radius:9px;
+  padding:10px 14px;
+  font-weight:800;
+  font-size:.88rem;
+  transition:all .16s;
+}
+.drawer-co-btn:hover{
+  background:var(--pink);
+  color:#fff;
+}
+
+@media(max-width:920px){
+  .checkout-layout{grid-template-columns:1fr}
+  .checkout-steps{grid-template-columns:1fr 1fr}
 }
 
 /* Related Products Section */
@@ -1729,7 +2022,7 @@ footer strong{color:var(--pink)}
 
 <!-- Top Announcement Strip -->
 <div class="promo-strip">
-  BEAUTY BONANZA | Extra 10% Off on Orders Above ₹999 • Free Shipping Across Jammu &amp; India • WhatsApp Support: +91 9797787911
+  BEAUTY BONANZA | Use Code <b>PINK10</b> (10% Off ₹999+) · <b>BEAUTY50</b> (₹50 Off) · <b>BRIDAL15</b> (15% Off ₹1499+) · WhatsApp: +91 9797787911
 </div>
 
 <!-- Sticky Header -->
@@ -1769,10 +2062,11 @@ footer strong{color:var(--pink)}
       <div class="hero-copy">
         <span class="hero-pill">The Pink Beauty Edit</span>
         <h1>Up to 35% Off on Bestsellers &amp; Bridal Glam</h1>
-        <p>100% authentic makeup, skincare &amp; luxury fragrances in Jammu. Click any product to explore all shades, pay via UPI or COD, and send your order &amp; payment screenshot on WhatsApp (+91 9797787911).</p>
+        <p>100% authentic makeup, skincare &amp; luxury fragrances in Jammu. Click any product to explore all shades, apply promo codes at checkout, pay via UPI or COD, and send your order &amp; payment screenshot on WhatsApp (+91 9797787911).</p>
         <div class="hero-ctas">
           <button type="button" class="btn-pink" id="ctaBestsellers">Shop Bestsellers</button>
           <button type="button" class="btn-white" id="ctaBridal">Bridal Trousseau</button>
+          <button type="button" class="btn-white" id="ctaCheckout">Full Checkout Page →</button>
         </div>
       </div>
       <div class="hero-cards">
@@ -1802,14 +2096,17 @@ footer strong{color:var(--pink)}
     <!-- Sort & Count Toolbar -->
     <div class="toolbar">
       <div class="count-txt" id="prodCount">Showing <b>20</b> beauty products</div>
-      <div class="sort-box">
-        <label for="sortSel">Sort By:</label>
-        <select id="sortSel">
-          <option value="featured">Featured</option>
-          <option value="rating">Top Rated ★</option>
-          <option value="low">Price: Low to High</option>
-          <option value="high">Price: High to Low</option>
-        </select>
+      <div class="toolbar-right">
+        <button type="button" class="show-all-btn is-all-active" id="showAllBtn" data-show-all="catalog">Show All</button>
+        <div class="sort-box">
+          <label for="sortSel">Sort By:</label>
+          <select id="sortSel">
+            <option value="featured">Featured</option>
+            <option value="rating">Top Rated ★</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
       </div>
     </div>
 
@@ -1822,6 +2119,7 @@ footer strong{color:var(--pink)}
     <div class="detail-topbar">
       <button type="button" class="back-btn" id="backToStoreBtn">← Back to Store</button>
       <div class="breadcrumb" id="detailBreadcrumb"></div>
+      <button type="button" class="btn-white" id="detailGoCheckoutBtn" style="padding:7px 13px;font-size:.82rem">Go to Checkout →</button>
     </div>
 
     <div class="detail-panel" id="detailPanel"></div>
@@ -1829,6 +2127,195 @@ footer strong{color:var(--pink)}
     <div class="related-section">
       <h3>You May Also Like</h3>
       <div class="grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <!-- DEDICATED FULL CHECKOUT & ORDER SUMMARY PAGE (#checkout) -->
+  <section class="checkout-view" id="checkoutView" aria-label="Checkout and Order Summary">
+    <div class="detail-topbar">
+      <button type="button" class="back-btn" id="coBackStoreBtn">← Continue Shopping</button>
+      <div class="breadcrumb">
+        <a href="#" id="coBcStore">Store</a>
+        <span>/</span>
+        <b style="color:var(--ink)">Checkout &amp; Order Summary</b>
+      </div>
+      <span style="font-size:.8rem;font-weight:800;color:var(--ok)">🔒 100% Authentic · WhatsApp Dispatch</span>
+    </div>
+
+    <div class="checkout-hero">
+      <div>
+        <span class="hero-pill" style="margin-bottom:6px">Express Beauty Checkout</span>
+        <h1>Order Summary, Promo Savings &amp; Dispatch</h1>
+        <p>Review your selected shades, apply a coupon code, choose delivery preference, complete payment, and dispatch your order &amp; screenshot to <b>+91 9797787911</b>.</p>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:.75rem;font-weight:700;color:var(--mute)">PAYABLE AMOUNT</div>
+        <div id="coHeroTotal" style="font-size:1.75rem;font-weight:800;color:var(--pink)">₹0</div>
+      </div>
+    </div>
+
+    <div class="checkout-steps" id="checkoutSteps">
+      <div class="co-step active" id="stepInd1"><span>1.</span> Bag &amp; Promos</div>
+      <div class="co-step" id="stepInd2"><span>2.</span> Delivery &amp; Slot</div>
+      <div class="co-step" id="stepInd3"><span>3.</span> Payment &amp; UTR</div>
+      <div class="co-step" id="stepInd4"><span>4.</span> WhatsApp Order</div>
+    </div>
+
+    <div class="checkout-layout">
+      <!-- Left Column: Itemized Bag, Promo Code, Delivery & Slot, Payment -->
+      <div class="co-col">
+        <!-- Itemized Order Summary -->
+        <div class="co-card">
+          <div class="co-card-hdr">
+            <span>Step 1 · Itemized Beauty Bag (<span id="coItemCount">0</span>)</span>
+            <button type="button" class="btn-white" id="coClearBagBtn" style="padding:4px 10px;font-size:.74rem">Clear Bag</button>
+          </div>
+
+          <div class="ship-meter" id="coShipMeter"></div>
+          <div id="coItemsList"></div>
+
+          <div class="fld" style="margin-top:12px;margin-bottom:0">
+            <label for="coGiftNote">Gift Wrap / Shade Note for Store (Optional)</label>
+            <input id="coGiftNote" placeholder="e.g. Include gift note for sister / call before arrival in Jammu">
+          </div>
+        </div>
+
+        <!-- Promo & Coupon Code Card -->
+        <div class="co-card">
+          <div class="co-card-hdr">
+            <span>Promo &amp; Beauty Coupons</span>
+            <span id="coPromoAppliedBadge" style="font-size:.76rem;color:var(--ok);font-weight:800"></span>
+          </div>
+          <div class="promo-row">
+            <input id="coPromoInput" type="text" placeholder="Enter code (PINK10, BEAUTY50, BRIDAL15)">
+            <button type="button" class="btn-pink" id="coApplyPromoBtn" style="padding:9px 16px;font-size:.84rem">Apply</button>
+            <button type="button" class="btn-white" id="coRemovePromoBtn" style="padding:9px 12px;font-size:.82rem;display:none">Remove</button>
+          </div>
+          <div class="err-msg" id="coPromoErr" style="margin-top:6px;margin-bottom:0"></div>
+          <div class="promo-chips">
+            <button type="button" class="promo-chip" data-coupon="PINK10">PINK10 · 10% Off ₹999+</button>
+            <button type="button" class="promo-chip" data-coupon="BEAUTY50">BEAUTY50 · ₹50 Off</button>
+            <button type="button" class="promo-chip" data-coupon="BRIDAL15">BRIDAL15 · 15% Off ₹1499+</button>
+          </div>
+        </div>
+
+        <!-- Delivery Address & Slot -->
+        <div class="co-card">
+          <div class="co-card-hdr"><span>Step 2 · Customer Address &amp; Delivery Slot</span></div>
+          <div class="owner-grid-2">
+            <div class="fld">
+              <label for="coName">Full Name *</label>
+              <input id="coName" placeholder="Your full name" autocomplete="name">
+            </div>
+            <div class="fld">
+              <label for="coPhone">10-Digit WhatsApp Number *</label>
+              <input id="coPhone" type="tel" placeholder="e.g. 9876543210" autocomplete="tel">
+            </div>
+          </div>
+          <div class="owner-grid-2">
+            <div class="fld">
+              <label for="coCityPin">City &amp; Pincode *</label>
+              <input id="coCityPin" placeholder="e.g. Jammu, J&amp;K - 180001">
+            </div>
+            <div class="fld">
+              <label for="coAltPhone">Alternate Phone (Optional)</label>
+              <input id="coAltPhone" type="tel" placeholder="Optional backup number">
+            </div>
+          </div>
+          <div class="fld">
+            <label for="coAddr">House No., Street &amp; Landmark *</label>
+            <textarea id="coAddr" rows="2" placeholder="Apartment / Street / Near Landmark" autocomplete="street-address"></textarea>
+          </div>
+
+          <label style="display:block;font-size:.82rem;font-weight:700;margin-bottom:6px">Delivery Preference</label>
+          <div class="slot-opts">
+            <label class="slot-opt">
+              <span style="display:flex;gap:9px">
+                <input type="radio" name="coSlot" value="Standard Free Delivery (3–5 Days)" checked>
+                <span><span class="slot-title">Standard Free Delivery</span><span class="slot-sub">Safe padded packaging across Jammu &amp; India</span></span>
+              </span>
+              <span class="slot-badge">FREE</span>
+            </label>
+            <label class="slot-opt">
+              <span style="display:flex;gap:9px">
+                <input type="radio" name="coSlot" value="Express Jammu Priority (+₹49)">
+                <span><span class="slot-title">Express Jammu Priority</span><span class="slot-sub">Fast-track dispatch within Jammu city limits</span></span>
+              </span>
+              <span class="slot-badge" style="color:var(--pink)">+₹49</span>
+            </label>
+            <label class="slot-opt">
+              <span style="display:flex;gap:9px">
+                <input type="radio" name="coSlot" value="Bridal & Gift Box Wrap (+₹69)">
+                <span><span class="slot-title">Bridal &amp; Gift Box Wrap</span><span class="slot-sub">Festive ribbon box &amp; sample pouch card</span></span>
+              </span>
+              <span class="slot-badge" style="color:var(--pink)">+₹69</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Payment & Verification -->
+        <div class="co-card">
+          <div class="co-card-hdr"><span>Step 3 · Payment Method &amp; Verification</span></div>
+          <div class="pay-opts">
+            <label class="pay-opt"><input type="radio" name="coPm" value="UPI (GPay / PhonePe / Paytm)" checked> UPI (GPay / PhonePe / Paytm)</label>
+            <label class="pay-opt"><input type="radio" name="coPm" value="Bank Transfer"> Direct Bank Transfer</label>
+            <label class="pay-opt"><input type="radio" name="coPm" value="Cash on Delivery"> Cash on Delivery (+₹30)</label>
+          </div>
+          <div class="pay-box" id="coPayBox"></div>
+          <div class="fld" style="margin-top:10px;margin-bottom:0">
+            <label for="coUtr">Payment UTR / Transaction Ref (Optional — helpful for UPI/Bank)</label>
+            <input id="coUtr" placeholder="e.g. 12-digit UTR / Transaction ID (or attach screenshot on WhatsApp)">
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Price Breakdown, Checklist, WhatsApp Dispatch & Recent Orders -->
+      <div class="co-col">
+        <div class="co-card">
+          <div class="co-card-hdr"><span>Final Bill &amp; Savings</span></div>
+          <div class="price-line"><span>Total MRP</span><span id="coMrpTot">₹0</span></div>
+          <div class="price-line save"><span>Product Discount</span><span id="coProdDisc">-₹0</span></div>
+          <div class="price-line save" id="coPromoLine" style="display:none"><span id="coPromoLabel">Promo Discount</span><span id="coPromoDisc">-₹0</span></div>
+          <div class="price-line"><span>Delivery Charges</span><span id="coDelivFee">FREE</span></div>
+          <div class="price-line" id="coCodLine" style="display:none"><span>COD Handling Fee</span><span id="coCodFee">₹30</span></div>
+          <div class="price-line grand"><span>Total Payable</span><span id="coGrandTot">₹0</span></div>
+          <div id="coTotalSavedNote" style="margin-top:8px;font-size:.78rem;font-weight:700;color:var(--ok)"></div>
+        </div>
+
+        <div class="co-card">
+          <div class="co-card-hdr"><span>Step 4 · Confirm &amp; Send on WhatsApp</span></div>
+          <div class="checklist-box">
+            <div>✓ Shades &amp; quantities verified in your order summary</div>
+            <div>✓ UPI/Bank screenshot ready to attach in WhatsApp chat (if prepaid)</div>
+            <div>✓ Dispatches directly to <b>Aditya Cosmetic (+91 9797787911)</b></div>
+          </div>
+
+          <label class="check-inline" style="margin:6px 0 10px;font-size:.8rem">
+            <input type="checkbox" id="coAgreeCheck" checked>
+            <span>I confirm my selected shades, address &amp; payment details are accurate.</span>
+          </label>
+
+          <div class="err-msg" id="coErrMsg"></div>
+          <button type="button" class="wa-cta" id="coSendWaBtn">
+            💬 Place Order &amp; Send to +91 9797787911
+          </button>
+
+          <div class="confirm-banner" id="coConfirmBanner">
+            <strong id="coConfHead">Order Ready!</strong>
+            <div id="coConfSub" style="color:var(--mute);margin-bottom:8px"></div>
+            <button type="button" class="chip-action solid" id="coCopyMsgBtn">Copy Order Message</button>
+            <a class="chip-action wa-ss" id="coOpenWaLink" href="#" target="_blank" rel="noopener">Open WhatsApp &amp; Send Screenshot</a>
+          </div>
+        </div>
+
+        <div class="co-card" id="coHistoryCard">
+          <div class="co-card-hdr">
+            <span>Recent Orders on This Device</span>
+            <button type="button" class="btn-white" id="coClearHistBtn" style="padding:3px 9px;font-size:.72rem">Clear</button>
+          </div>
+          <div id="coHistoryList"><p style="margin:0;font-size:.82rem;color:var(--mute)">No orders placed yet. Your generated order receipts will appear here.</p></div>
+        </div>
+      </div>
     </div>
   </section>
 </div>
@@ -2129,7 +2616,10 @@ footer strong{color:var(--pink)}
         <div class="d-card">
           <div class="d-card-title">
             <span>Edit or Manage All Products (<span id="allProdCount">0</span> · Custom: <span id="customProdCount">0</span> · Disabled: <span id="disabledProdCount">0</span>)</span>
-            <button type="button" class="btn-white" id="resetOverridesBtn" style="padding:4px 10px;font-size:.74rem">Reset Built-In Edits</button>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <button type="button" class="list-toggle-all-btn" id="ownerShowAllBtn" data-show-all="owner-products">Show All</button>
+              <button type="button" class="btn-white" id="resetOverridesBtn" style="padding:4px 10px;font-size:.74rem">Reset Built-In Edits</button>
+            </div>
           </div>
           <div class="fld" style="margin-bottom:8px">
             <input id="mgrSearchInput" type="search" placeholder="Filter products to edit by name, category, or status...">
@@ -2167,6 +2657,7 @@ footer strong{color:var(--pink)}
       <div class="d-card">
         <div class="d-card-title"><span>Selected Items</span></div>
         <div id="bagItems"></div>
+        <button type="button" class="drawer-co-btn" id="drawerGoCheckoutBtn">🧾 Open Full Checkout &amp; Promo Page →</button>
       </div>
 
       <!-- Nykaa Price Details -->
@@ -2174,6 +2665,7 @@ footer strong{color:var(--pink)}
         <div class="d-card-title"><span>Price Details</span></div>
         <div class="price-line"><span>Total MRP</span><span id="mrpTot">₹0</span></div>
         <div class="price-line save"><span>Bag Discount</span><span id="discTot">-₹0</span></div>
+        <div class="price-line save" id="drawerPromoRow" style="display:none"><span id="drawerPromoLbl">Promo Code</span><span id="drawerPromoAmt">-₹0</span></div>
         <div class="price-line"><span>Shipping Charges</span><span style="color:var(--ok);font-weight:700">FREE</span></div>
         <div class="price-line" id="codRow" style="display:none"><span>COD Handling Fee</span><span id="codFeeTxt">₹30</span></div>
         <div class="price-line grand"><span>Grand Total</span><span id="grandTot">₹0</span></div>
@@ -2234,7 +2726,14 @@ const SHOP = {
   upiName: "Aditya Cosmetic",     // Payee display name
   bank: "A/C Name: Aditya Cosmetic | UPI/PhonePe/GPay: 9797787911",
   cod: 30,                        // Extra Cash on Delivery charge in ₹ (set 0 for free COD)
+  freeShipThreshold: 999,         // Free shipping & promo threshold in ₹
   defaultPin: "2026"              // Default Owner Studio PIN (changeable after login)
+};
+
+const PROMO_CODES = {
+  PINK10: { code: "PINK10", type: "percent", value: 10, minSubtotal: 999, label: "10% Off (Orders ₹999+)" },
+  BEAUTY50: { code: "BEAUTY50", type: "flat", value: 50, minSubtotal: 199, label: "₹50 Instant Off" },
+  BRIDAL15: { code: "BRIDAL15", type: "percent", value: 15, minSubtotal: 1499, label: "15% Off (Orders ₹1499+)" }
 };
 
 const CATEGORY_EMOJI = {
@@ -2257,6 +2756,49 @@ const CATEGORY_BG = {
   Nails: "#ffe0ec",
   Fragrance: "#ffe3ed",
   Bridal: "#ffe3ee"
+};
+
+const CATEGORY_GUIDES = {
+  Lips: {
+    howToUse: "Line & fill lips starting from cupid's bow; blot gently once for long-wear velvet pigment.",
+    bestFor: "All skin undertones; warm reds & berries flatter medium-to-deep tones.",
+    care: "Cap tightly after use; store away from direct sunlight & high heat."
+  },
+  Face: {
+    howToUse: "Prep with moisturiser, dot evenly across cheeks/forehead/chin, and blend outward with damp sponge.",
+    bestFor: "Match undertone (cool, neutral, warm) along jawline in natural daylight.",
+    care: "Keep nozzle clean and store at cool room temperature."
+  },
+  Eyes: {
+    howToUse: "Glide along lash/waterline or sweep shimmer across lid and blend edges with a fluffy brush.",
+    bestFor: "Everyday office/college look to festive & bridal eye makeup.",
+    care: "Remove gently with micellar water or oil-based cleanser before sleep."
+  },
+  Skincare: {
+    howToUse: "Apply 2–3 drops or a pea-sized layer on cleansed skin; follow with SPF during daytime.",
+    bestFor: "Daily glow, hydration & barrier nourishment; patch test before first use.",
+    care: "Store in a cool, dry spot away from direct sun."
+  },
+  Hair: {
+    howToUse: "Warm a small amount between palms and apply through mid-lengths & ends or leave on as mask.",
+    bestFor: "Dry, frizzy, color-treated or heat-styled hair seeking smoothness.",
+    care: "Keep bottle closed tightly; avoid contact with eyes."
+  },
+  Nails: {
+    howToUse: "Apply one thin coat, let dry for 60 seconds, and add a second coat for rich glossy depth.",
+    bestFor: "Festive manicures, bridal prep & everyday polished nails.",
+    care: "Store upright in a cool place away from open flames."
+  },
+  Fragrance: {
+    howToUse: "Spritz 15–20 cm away on pulse points (wrists, behind ears, collarbone) without rubbing.",
+    bestFor: "Daytime freshness, evening outings & wedding gifting.",
+    care: "Keep away from direct sunlight and heat sources."
+  },
+  Bridal: {
+    howToUse: "Layer hydrating prep with long-wear pigment & setting mist for photo-ready bridal longevity.",
+    bestFor: "Brides, bridesmaids, sangeet/mehendi events & luxury trousseau gifts.",
+    care: "Keep vanity box closed in a dry, cool environment."
+  }
 };
 
 const SWATCH_PALETTE = ["#c81d4e", "#e56b8f", "#7c2248", "#c9826b", "#e8534a", "#9c633b"];
@@ -2370,7 +2912,6 @@ function getDefaultShadesForCategory(cat, tag, bg) {
   }));
 }
 
-// Attach rich shade objects (name, finish, hex, bg, disabled) to every product
 function attachShadesToProduct(p) {
   if (Array.isArray(p.customShades) && p.customShades.length) {
     p.shades = p.customShades.map((sh, idx) => ({
@@ -2566,19 +3107,28 @@ let onlyWish = false;
 let searchTerm = "";
 let sortBy = "featured";
 let lastOrderMsg = "";
+let appliedPromoCode = "";
+let orderHistory = [];
+let showAllShadesOnDetail = false;
+let showAllOwnerProducts = false;
 
 // View & Detail page state
 let currentProductId = null;
+let isCheckoutViewActive = false;
 let selectedShadeByProd = {};
 let detailQty = 1;
 
 try { cart = JSON.parse(localStorage.getItem("ac_nykaa_cart_v2") || "{}"); } catch(e) {}
 try { wishlist = JSON.parse(localStorage.getItem("ac_nykaa_wish") || "[]"); } catch(e) {}
+try { appliedPromoCode = localStorage.getItem("ac_promo_code") || ""; } catch(e) {}
+try { orderHistory = JSON.parse(localStorage.getItem("ac_order_history") || "[]"); } catch(e) {}
 
 function saveState() {
   try {
     localStorage.setItem("ac_nykaa_cart_v2", JSON.stringify(cart));
     localStorage.setItem("ac_nykaa_wish", JSON.stringify(wishlist));
+    localStorage.setItem("ac_promo_code", appliedPromoCode || "");
+    localStorage.setItem("ac_order_history", JSON.stringify(orderHistory.slice(0, 10)));
   } catch(e) {}
 }
 
@@ -2605,23 +3155,91 @@ function copyText(text, btn) {
   }
 }
 
+function hideAllSubViews() {
+  currentProductId = null;
+  isCheckoutViewActive = false;
+  showAllShadesOnDetail = false;
+  $("#detailView").classList.remove("active");
+  $("#checkoutView").classList.remove("active");
+  $("#storeView").classList.remove("hidden");
+}
+
+function showAllProducts() {
+  onlyWish = false;
+  activeNav = "All";
+  activeBubble = "All";
+  searchTerm = "";
+  sortBy = "featured";
+  if ($("#q")) $("#q").value = "";
+  if ($("#sortSel")) $("#sortSel").value = "featured";
+
+  if (currentProductId || isCheckoutViewActive) {
+    backToStore();
+  } else {
+    hideAllSubViews();
+  }
+
+  renderNavAndBubbles();
+  renderGrid();
+  updateShowAllButtonState();
+}
+
+function handleShowAll(scope = "catalog") {
+  if (scope === "detail-shades" && currentProductId) {
+    showAllShadesOnDetail = !showAllShadesOnDetail;
+    renderDetailPage();
+    return;
+  }
+  if (scope === "owner-products") {
+    showAllOwnerProducts = !showAllOwnerProducts;
+    if (showAllOwnerProducts && $("#mgrSearchInput")) {
+      $("#mgrSearchInput").value = "";
+    }
+    renderAllProductsManagerList();
+    return;
+  }
+  showAllProducts();
+}
+
+function updateShowAllButtonState() {
+  const isAllShowing = !onlyWish && activeNav === "All" && activeBubble === "All" && !searchTerm && !currentProductId && !isCheckoutViewActive;
+  const btn = $("#showAllBtn");
+  if (btn) {
+    btn.classList.toggle("is-all-active", isAllShowing);
+    btn.textContent = isAllShowing ? "Showing All ✓" : "Show All";
+  }
+}
+
 function syncViewWithHash() {
-  const m = window.location.hash.match(/^#product-(\d+)$/);
+  const h = window.location.hash || "";
+  if (h === "#checkout") {
+    currentProductId = null;
+    isCheckoutViewActive = true;
+    $("#storeView").classList.add("hidden");
+    $("#detailView").classList.remove("active");
+    $("#checkoutView").classList.add("active");
+    renderCheckoutPage();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  const m = h.match(/^#product-(\d+)$/);
   if (m) {
     const prod = PRODUCTS.find(p => p.id === Number(m[1]));
     if (prod) {
       currentProductId = prod.id;
+      isCheckoutViewActive = false;
       detailQty = 1;
       $("#storeView").classList.add("hidden");
+      $("#checkoutView").classList.remove("active");
       $("#detailView").classList.add("active");
       renderDetailPage();
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
   }
-  currentProductId = null;
-  $("#detailView").classList.remove("active");
-  $("#storeView").classList.remove("hidden");
+
+  hideAllSubViews();
 }
 
 function openProductPage(id) {
@@ -2635,10 +3253,27 @@ function openProductPage(id) {
   syncViewWithHash();
 }
 
+function openCheckoutPage() {
+  $("#overlay").classList.remove("open");
+  window.location.hash = "#checkout";
+  syncViewWithHash();
+}
+
 function backToStore() {
-  if (window.location.hash.startsWith("#product-")) {
-    history.pushState("", document.title, window.location.pathname + window.location.search);
+  if (window.location.hash.startsWith("#product-") || window.location.hash === "#checkout") {
+    try {
+      if (window.location.protocol !== "blob:") {
+        history.pushState("", document.title, window.location.pathname + window.location.search);
+      } else {
+        window.location.hash = "";
+      }
+    } catch (e) {
+      try {
+        window.location.hash = "";
+      } catch (_) {}
+    }
   }
+  hideAllSubViews();
   syncViewWithHash();
 }
 
@@ -2660,7 +3295,6 @@ function renderNavAndBubbles() {
 
 function getFilteredProducts() {
   let list = PRODUCTS.filter(p => {
-    // Disabled products are hidden for regular shoppers, but visible when Owner Mode is unlocked
     if (isProductDisabled(p) && !ownerUnlocked) return false;
     if (onlyWish && !wishlist.includes(p.id)) return false;
     if (activeNav !== "All") {
@@ -2688,9 +3322,15 @@ function renderGrid() {
   $("#prodCount").innerHTML = onlyWish
     ? `Showing <b>${list.length}</b> wishlisted item${list.length === 1 ? "" : "s"}`
     : `Showing <b>${list.length}</b> beauty product${list.length === 1 ? "" : "s"}`;
+  updateShowAllButtonState();
 
   if (!list.length) {
-    $("#grid").innerHTML = `<div class="empty"><h3>No products found</h3><p>Try clearing your search or switching category filters.</p></div>`;
+    $("#grid").innerHTML = `
+      <div class="empty">
+        <h3>No products found</h3>
+        <p>Try clearing your search or switching category filters.</p>
+        <button type="button" class="btn-pink" data-show-all="catalog" style="margin-top:8px">Show All Products</button>
+      </div>`;
     return;
   }
 
@@ -2761,6 +3401,7 @@ function renderDetailPage() {
   const off = prod.mrp > prod.p ? Math.round(((prod.mrp - prod.p) / prod.mrp) * 100) : 0;
   const liked = wishlist.includes(prod.id);
   const badge = getBadgeInfo(prod);
+  const guide = CATEGORY_GUIDES[prod.c] || CATEGORY_GUIDES.Lips;
 
   $("#detailBreadcrumb").innerHTML = `
     <a href="#" id="bcStoreLink">Store</a>
@@ -2830,13 +3471,33 @@ function renderDetailPage() {
       <div class="shade-selector-box">
         <div class="shade-header">
           <span class="shade-header-label">Choose Shade / Variant (${availShades.length} of ${prod.shades.length} Available):</span>
-          <span class="shade-selected-readout">
-            <span class="stage-dot" style="background:${activeShade.hex}"></span>
-            ${activeShade.name} · ${activeShade.finish}
-          </span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <button type="button" class="list-toggle-all-btn${showAllShadesOnDetail ? " expanded" : ""}" data-show-all="detail-shades">
+              ${showAllShadesOnDetail ? `Compact View (${prod.shades.length} Shades)` : `Show All (${prod.shades.length} Shades)`}
+            </button>
+            <span class="shade-selected-readout">
+              <span class="stage-dot" style="background:${activeShade.hex}"></span>
+              ${activeShade.name} · ${activeShade.finish}
+            </span>
+          </div>
         </div>
-        <div class="swatches-grid">
+        <div class="swatches-grid" style="${showAllShadesOnDetail ? "grid-template-columns:repeat(auto-fill,minmax(185px,1fr))" : ""}">
           ${swatchesHtml}
+        </div>
+      </div>
+
+      <div class="detail-specs-grid">
+        <div class="detail-spec-card">
+          <b>How To Apply</b>
+          <span>${guide.howToUse}</span>
+        </div>
+        <div class="detail-spec-card">
+          <b>Shade &amp; Match Tip</b>
+          <span>${guide.bestFor}</span>
+        </div>
+        <div class="detail-spec-card">
+          <b>Storage &amp; Care</b>
+          <span>${guide.care}</span>
         </div>
       </div>
 
@@ -2847,7 +3508,7 @@ function renderDetailPage() {
           <button type="button" id="detQtyInc" aria-label="Increase quantity" ${!activeShadeUsable ? "disabled" : ""}>+</button>
         </div>
         <button type="button" class="detail-add-btn" id="detAddBtn" ${!activeShadeUsable ? "disabled" : ""}>${activeShadeUsable ? `Add ${activeShade.name} to Bag` : "Currently Unavailable"}</button>
-        <button type="button" class="detail-buy-btn" id="detBuyBtn" ${!activeShadeUsable ? "disabled" : ""}>Buy Now (${inr(prod.p * detailQty)})</button>
+        <button type="button" class="detail-buy-btn" id="detBuyBtn" ${!activeShadeUsable ? "disabled" : ""}>Buy &amp; Checkout (${inr(prod.p * detailQty)})</button>
       </div>
 
       <div class="detail-sec-actions">
@@ -2861,7 +3522,6 @@ function renderDetailPage() {
     </div>
   `;
 
-  // Render Related Products (excluding disabled items for non-owners)
   const visiblePool = PRODUCTS.filter(p => p.id !== prod.id && (!isProductDisabled(p) || ownerUnlocked));
   const sameCat = visiblePool.filter(p => p.c === prod.c || p.nav === prod.nav);
   const others = visiblePool.filter(p => !sameCat.includes(p));
@@ -2927,9 +3587,46 @@ function addProductToBag(prodId, shadeName, qty = 1) {
   const key = `${prod.id}__${chosenShadeObj.name}`;
   cart[key] = (cart[key] || 0) + qty;
   renderBag();
+  if (isCheckoutViewActive) renderCheckoutPage();
 }
 
-function calcTotals() {
+function getDeliverySlotFee() {
+  if (!isCheckoutViewActive) return 0;
+  const checked = document.querySelector('input[name="coSlot"]:checked');
+  const val = checked ? checked.value : "";
+  if (val.includes("+₹49")) return 49;
+  if (val.includes("+₹69")) return 69;
+  return 0;
+}
+
+function getSelectedSlotLabel() {
+  const checked = document.querySelector('input[name="coSlot"]:checked');
+  return checked ? checked.value : "Standard Free Delivery (3–5 Days)";
+}
+
+function computePromoDiscount(sellSum) {
+  const code = (appliedPromoCode || "").trim().toUpperCase();
+  const rule = PROMO_CODES[code];
+  if (!rule || sellSum <= 0) return { discount: 0, rule: null, reason: "" };
+  if (sellSum < rule.minSubtotal) {
+    return {
+      discount: 0,
+      rule,
+      reason: `Add ${inr(rule.minSubtotal - sellSum)} more to unlock ${rule.code} (min ${inr(rule.minSubtotal)}).`
+    };
+  }
+  const rawDisc = rule.type === "percent"
+    ? Math.round((sellSum * rule.value) / 100)
+    : rule.value;
+  return {
+    discount: Math.min(sellSum, rawDisc),
+    rule,
+    reason: ""
+  };
+}
+
+function calcTotals(options = {}) {
+  const useCheckoutPm = !!options.useCheckoutPm;
   const entries = getValidCartEntries();
   let mrpSum = 0;
   let sellSum = 0;
@@ -2938,55 +3635,82 @@ function calcTotals() {
     mrpSum += prod.mrp * q;
     sellSum += prod.p * q;
   });
-  const pm = document.querySelector('input[name="pm"]:checked').value;
+
+  const prodDiscount = Math.max(0, mrpSum - sellSum);
+  const promoInfo = computePromoDiscount(sellSum);
+  const promoDiscount = promoInfo.discount;
+  const afterPromo = Math.max(0, sellSum - promoDiscount);
+
+  const pmEl = useCheckoutPm
+    ? document.querySelector('input[name="coPm"]:checked')
+    : document.querySelector('input[name="pm"]:checked');
+  const pm = pmEl ? pmEl.value : "UPI (GPay / PhonePe / Paytm)";
   const codFee = (sellSum > 0 && pm === "Cash on Delivery") ? SHOP.cod : 0;
+  const slotFee = sellSum > 0 ? getDeliverySlotFee() : 0;
+  const grandTotal = afterPromo + codFee + slotFee;
+
   return {
     mrpSum,
     sellSum,
-    discount: Math.max(0, mrpSum - sellSum),
+    prodDiscount,
+    discount: prodDiscount + promoDiscount,
+    promoDiscount,
+    promoInfo,
     codFee,
-    grandTotal: sellSum + codFee,
+    slotFee,
+    grandTotal,
     pm
   };
 }
 
-function updatePaymentUI() {
-  const { grandTotal, codFee, pm } = calcTotals();
-  $("#codRow").style.display = codFee > 0 ? "flex" : "none";
-  $("#codFeeTxt").textContent = inr(codFee);
-  $("#grandTot").textContent = inr(grandTotal);
-
+function buildPaymentBoxHtml(grandTotal, pm, idPrefix = "") {
   const ssMsg = `Hi Aditya Cosmetic! Here is my payment screenshot of ${inr(grandTotal)} for my order.`;
   const ssWaUrl = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(ssMsg)}`;
 
-  let html = "";
   if (pm.startsWith("UPI")) {
     const upiLink = `upi://pay?pa=${encodeURIComponent(SHOP.upiId)}&pn=${encodeURIComponent(SHOP.upiName)}&am=${grandTotal}&cu=INR`;
     const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiLink)}`;
-    html = `
+    return `
       <div class="qr-flex">
         <img class="qr-img" src="${qrUrl}" alt="UPI QR Code" onerror="this.style.display='none'">
         <div style="flex:1;min-width:170px">
           <div>Pay <b>${inr(grandTotal)}</b> via UPI:</div>
           <div style="font-weight:800;color:var(--pink);margin:2px 0">${SHOP.upiId}</div>
           <a class="chip-action solid" href="${upiLink}">Open UPI App</a>
-          <button type="button" class="chip-action" id="copyUpiBtn">Copy UPI ID</button>
+          <button type="button" class="chip-action" data-copy-kind="upi">Copy UPI ID</button>
           <a class="chip-action wa-ss" href="${ssWaUrl}" target="_blank" rel="noopener">📸 Send Screenshot on WhatsApp</a>
         </div>
       </div>
       <div style="color:var(--mute);font-size:.78rem;margin-top:8px">After paying, fill your details below &amp; tap <b>Confirm Order</b> to auto-send your order &amp; payment screenshot to <b>+91 9797787911</b>.</div>
     `;
-  } else if (pm === "Bank Transfer") {
-    html = `
+  }
+  if (pm === "Bank Transfer") {
+    return `
       <div style="font-weight:600;margin-bottom:4px">${SHOP.bank}</div>
-      <button type="button" class="chip-action" id="copyBankBtn">Copy Details</button>
+      <button type="button" class="chip-action" data-copy-kind="bank">Copy Details</button>
       <a class="chip-action wa-ss" href="${ssWaUrl}" target="_blank" rel="noopener">📸 Send Screenshot on WhatsApp</a>
       <div style="color:var(--mute);font-size:.78rem;margin-top:6px">Transfer <b>${inr(grandTotal)}</b> and share the receipt on WhatsApp (+91 9797787911).</div>
     `;
-  } else {
-    html = `Pay <b>${inr(grandTotal)}</b> in cash upon doorstep delivery.${SHOP.cod ? ` Includes ${inr(SHOP.cod)} COD handling fee.` : ""}`;
   }
-  $("#payDetails").innerHTML = html;
+  return `Pay <b>${inr(grandTotal)}</b> in cash upon doorstep delivery.${SHOP.cod ? ` Includes ${inr(SHOP.cod)} COD handling fee.` : ""}`;
+}
+
+function updatePaymentUI() {
+  const { grandTotal, codFee, promoDiscount, promoInfo, pm } = calcTotals({ useCheckoutPm: false });
+  $("#codRow").style.display = codFee > 0 ? "flex" : "none";
+  $("#codFeeTxt").textContent = inr(codFee);
+
+  if ($("#drawerPromoRow")) {
+    if (promoDiscount > 0 && promoInfo.rule) {
+      $("#drawerPromoRow").style.display = "flex";
+      $("#drawerPromoLbl").textContent = `Promo (${promoInfo.rule.code})`;
+      $("#drawerPromoAmt").textContent = "-" + inr(promoDiscount);
+    } else {
+      $("#drawerPromoRow").style.display = "none";
+    }
+  }
+  $("#grandTot").textContent = inr(grandTotal);
+  $("#payDetails").innerHTML = buildPaymentBoxHtml(grandTotal, pm, "drw");
 }
 
 function renderBag() {
@@ -3020,11 +3744,129 @@ function renderBag() {
     `).join("");
   }
 
-  const { mrpSum, discount } = calcTotals();
+  const { mrpSum, discount } = calcTotals({ useCheckoutPm: false });
   $("#mrpTot").textContent = inr(mrpSum);
   $("#discTot").textContent = "-" + inr(discount);
   updatePaymentUI();
   saveState();
+}
+
+function renderOrderHistory() {
+  const box = $("#coHistoryList");
+  if (!box) return;
+  if (!orderHistory.length) {
+    box.innerHTML = `<p style="margin:0;font-size:.82rem;color:var(--mute)">No orders placed yet. Your generated order receipts will appear here.</p>`;
+    return;
+  }
+  box.innerHTML = orderHistory.map(ord => `
+    <div class="history-item">
+      <div class="history-top">
+        <span>#${ord.id} · ${ord.totalStr}</span>
+        <span style="color:var(--ok);font-size:.74rem">${ord.pm}</span>
+      </div>
+      <div style="color:var(--mute);font-size:.75rem">${ord.dateStr} · ${ord.itemsSummary}</div>
+    </div>
+  `).join("");
+}
+
+function renderCheckoutPage() {
+  const entries = getValidCartEntries();
+  const totalQty = entries.reduce((sum, { key }) => sum + cart[key], 0);
+  $("#coItemCount").textContent = totalQty;
+
+  const totals = calcTotals({ useCheckoutPm: true });
+  $("#coHeroTotal").textContent = inr(totals.grandTotal);
+  $("#coMrpTot").textContent = inr(totals.mrpSum);
+  $("#coProdDisc").textContent = "-" + inr(totals.prodDiscount);
+
+  if (totals.promoDiscount > 0 && totals.promoInfo.rule) {
+    $("#coPromoLine").style.display = "flex";
+    $("#coPromoLabel").textContent = `Coupon (${totals.promoInfo.rule.code})`;
+    $("#coPromoDisc").textContent = "-" + inr(totals.promoDiscount);
+    $("#coPromoAppliedBadge").textContent = `✓ ${totals.promoInfo.rule.code} Active`;
+    $("#coRemovePromoBtn").style.display = "inline-block";
+  } else {
+    $("#coPromoLine").style.display = "none";
+    $("#coPromoAppliedBadge").textContent = appliedPromoCode ? `${appliedPromoCode} (Pending min spend)` : "";
+    $("#coRemovePromoBtn").style.display = appliedPromoCode ? "inline-block" : "none";
+  }
+
+  if (totals.promoInfo.reason) {
+    $("#coPromoErr").textContent = totals.promoInfo.reason;
+  } else if (!appliedPromoCode) {
+    $("#coPromoErr").textContent = "";
+  }
+
+  const baseShip = totals.sellSum >= SHOP.freeShipThreshold ? 0 : 0;
+  const totalDeliv = baseShip + totals.slotFee;
+  $("#coDelivFee").textContent = totalDeliv > 0 ? inr(totalDeliv) : "FREE";
+  $("#coDelivFee").style.color = totalDeliv > 0 ? "var(--ink)" : "var(--ok)";
+
+  $("#coCodLine").style.display = totals.codFee > 0 ? "flex" : "none";
+  $("#coCodFee").textContent = inr(totals.codFee);
+  $("#coGrandTot").textContent = inr(totals.grandTotal);
+
+  const totalSaved = totals.discount;
+  $("#coTotalSavedNote").textContent = totalSaved > 0
+    ? `🎉 You are saving ${inr(totalSaved)} on this order!`
+    : "";
+
+  // Shipping & PINK10 progress meter
+  const pct = Math.min(100, Math.round((totals.sellSum / SHOP.freeShipThreshold) * 100));
+  const rem = Math.max(0, SHOP.freeShipThreshold - totals.sellSum);
+  $("#coShipMeter").innerHTML = `
+    <div class="ship-meter-txt">
+      <span>${rem === 0 ? "✓ Free Delivery & PINK10 Eligible Unlocked!" : `Add ${inr(rem)} more to unlock PINK10 (10% Off ₹999+)`}</span>
+      <span style="color:var(--pink)">${pct}%</span>
+    </div>
+    <div class="ship-bar"><div class="ship-bar-fill" style="width:${pct}%"></div></div>
+  `;
+
+  if (!entries.length) {
+    $("#coItemsList").innerHTML = `<div class="empty" style="padding:24px 12px"><p style="margin:0 0 10px">Your bag is empty.</p><button type="button" class="btn-pink" id="coEmptyShopBtn">Browse Beauty Products</button></div>`;
+  } else {
+    $("#coItemsList").innerHTML = entries.map(({ key, prod, shade }) => {
+      const q = cart[key];
+      const itemSave = Math.max(0, (prod.mrp - prod.p) * q);
+      return `
+        <div class="co-item">
+          <div class="co-item-left">
+            <div class="co-thumb" style="background:${shade.bg || prod.bg}">${renderVisual(prod, "co-thumb-img")}</div>
+            <div style="min-width:0">
+              <div style="font-weight:800;font-size:.94rem">${prod.n}</div>
+              <div class="bag-shade-badge">
+                <span class="bag-shade-dot" style="background:${shade.hex}"></span>
+                <span>Shade: ${shade.name} · <span style="color:var(--mute);font-weight:600">${shade.finish}</span></span>
+              </div>
+              <div style="font-size:.78rem;color:var(--mute);margin-top:2px">
+                ${inr(prod.p)} each <span style="text-decoration:line-through">${inr(prod.mrp)}</span>
+                ${itemSave > 0 ? `<span style="color:var(--ok);font-weight:700;margin-left:4px">Save ${inr(itemSave)}</span>` : ""}
+              </div>
+            </div>
+          </div>
+          <div class="co-item-right">
+            <div style="font-weight:800;font-size:.98rem">${inr(prod.p * q)}</div>
+            <div class="qty-ctrl">
+              <button type="button" data-dec="${encodeURIComponent(key)}" aria-label="Decrease">−</button>
+              <span>${q}</span>
+              <button type="button" data-inc="${encodeURIComponent(key)}" aria-label="Increase">+</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  $("#coPayBox").innerHTML = buildPaymentBoxHtml(totals.grandTotal, totals.pm, "co");
+  renderOrderHistory();
+
+  // Step indicator highlight
+  const hasItems = entries.length > 0;
+  const hasAddr = ($("#coName").value.trim() && $("#coPhone").value.trim() && $("#coAddr").value.trim());
+  $("#stepInd1").className = "co-step " + (hasItems ? "done" : "active");
+  $("#stepInd2").className = "co-step " + (hasAddr ? "done" : (hasItems ? "active" : ""));
+  $("#stepInd3").className = "co-step " + (hasItems ? "active" : "");
+  $("#stepInd4").className = "co-step " + ($("#coConfirmBanner").classList.contains("show") ? "done" : "");
 }
 
 function openBagDrawer(scrollToPay = false) {
@@ -3040,6 +3882,14 @@ function openBagDrawer(scrollToPay = false) {
 document.addEventListener("click", e => {
   const t = e.target;
 
+  // Delegated Show All handler across catalog, empty states, detail shades & owner lists
+  const showAllTrigger = t.closest("[data-show-all]");
+  if (showAllTrigger) {
+    e.preventDefault();
+    handleShowAll(showAllTrigger.dataset.showAll || "catalog");
+    return;
+  }
+
   // Open Dedicated Product Page
   const opener = t.closest("[data-open]");
   if (opener) {
@@ -3047,10 +3897,34 @@ document.addEventListener("click", e => {
     return;
   }
 
-  // Back to Store from Detail View
-  if (t.id === "backToStoreBtn" || t.id === "bcStoreLink") {
+  // Navigation between Store, Detail & Checkout
+  if (t.id === "backToStoreBtn" || t.id === "bcStoreLink" || t.id === "coBackStoreBtn" || t.id === "coBcStore" || t.id === "coEmptyShopBtn") {
     e.preventDefault();
     backToStore();
+    return;
+  }
+  if (t.id === "ctaCheckout" || t.id === "drawerGoCheckoutBtn") {
+    openCheckoutPage();
+    return;
+  }
+  if (t.id === "detailGoCheckoutBtn" && currentProductId) {
+    const prod = PRODUCTS.find(p => p.id === currentProductId);
+    const sh = getSelectedShade(prod);
+    addProductToBag(prod.id, sh.name, detailQty);
+    openCheckoutPage();
+    return;
+  }
+
+  // Coupon Chips
+  const couponChip = t.closest("[data-coupon]");
+  if (couponChip) {
+    const code = couponChip.dataset.coupon.toUpperCase();
+    $("#coPromoInput").value = code;
+    appliedPromoCode = code;
+    $("#coPromoErr").textContent = "";
+    saveState();
+    renderBag();
+    renderCheckoutPage();
     return;
   }
 
@@ -3087,7 +3961,7 @@ document.addEventListener("click", e => {
     const prod = PRODUCTS.find(p => p.id === currentProductId);
     const sh = getSelectedShade(prod);
     addProductToBag(prod.id, sh.name, detailQty);
-    openBagDrawer(true);
+    openCheckoutPage();
     return;
   }
   if (t.id === "detWishBtn" && currentProductId) {
@@ -3103,7 +3977,7 @@ document.addEventListener("click", e => {
 
   // Category Nav Tabs
   if (t.dataset.nav) {
-    if (currentProductId) backToStore();
+    if (currentProductId || isCheckoutViewActive) backToStore();
     onlyWish = false;
     activeNav = t.dataset.nav;
     activeBubble = "All";
@@ -3114,7 +3988,7 @@ document.addEventListener("click", e => {
   // Circular Category Bubbles
   const bub = t.closest("[data-bub]");
   if (bub) {
-    if (currentProductId) backToStore();
+    if (currentProductId || isCheckoutViewActive) backToStore();
     onlyWish = false;
     activeBubble = bub.dataset.bub;
     activeNav = "All";
@@ -3133,7 +4007,7 @@ document.addEventListener("click", e => {
     if (currentProductId === id) renderDetailPage();
   }
 
-  // Add to Bag (uses default or currently picked shade)
+  // Add to Bag
   if (t.dataset.add) {
     const id = Number(t.dataset.add);
     const prod = PRODUCTS.find(p => p.id === id);
@@ -3143,7 +4017,7 @@ document.addEventListener("click", e => {
     setTimeout(() => { t.textContent = "Add to Bag"; }, 850);
   }
 
-  // Buy Now -> Add & Jump straight to Step 1 Payment
+  // Buy Now -> Add & Open Drawer at Payment
   if (t.dataset.buy) {
     const id = Number(t.dataset.buy);
     const prod = PRODUCTS.find(p => p.id === id);
@@ -3157,11 +4031,13 @@ document.addEventListener("click", e => {
     const k = decodeURIComponent(t.dataset.inc);
     cart[k] = (cart[k] || 0) + 1;
     renderBag();
+    if (isCheckoutViewActive) renderCheckoutPage();
   }
   if (t.dataset.dec) {
     const k = decodeURIComponent(t.dataset.dec);
     if (--cart[k] <= 0) delete cart[k];
     renderBag();
+    if (isCheckoutViewActive) renderCheckoutPage();
   }
 
   // Close Drawer
@@ -3170,9 +4046,13 @@ document.addEventListener("click", e => {
   }
 
   // Copy Buttons
-  if (t.id === "copyUpiBtn") copyText(SHOP.upiId, t);
-  if (t.id === "copyBankBtn") copyText(SHOP.bank, t);
+  const copyKindBtn = t.closest("[data-copy-kind]");
+  if (copyKindBtn) {
+    if (copyKindBtn.dataset.copyKind === "upi") copyText(SHOP.upiId, copyKindBtn);
+    if (copyKindBtn.dataset.copyKind === "bank") copyText(SHOP.bank, copyKindBtn);
+  }
   if (t.id === "copyOrderBtn" && lastOrderMsg) copyText(lastOrderMsg, t);
+  if (t.id === "coCopyMsgBtn" && lastOrderMsg) copyText(lastOrderMsg, t);
 });
 
 window.addEventListener("hashchange", syncViewWithHash);
@@ -3190,14 +4070,14 @@ $("#logoReset").onclick = e => {
 };
 
 $("#wishFilterBtn").onclick = () => {
-  if (currentProductId) backToStore();
+  if (currentProductId || isCheckoutViewActive) backToStore();
   onlyWish = !onlyWish;
   renderNavAndBubbles();
   renderGrid();
 };
 
 $("#ctaBestsellers").onclick = () => {
-  if (currentProductId) backToStore();
+  if (currentProductId || isCheckoutViewActive) backToStore();
   onlyWish = false;
   activeNav = "Bestsellers";
   activeBubble = "All";
@@ -3207,7 +4087,7 @@ $("#ctaBestsellers").onclick = () => {
 };
 
 $("#ctaBridal").onclick = () => {
-  if (currentProductId) backToStore();
+  if (currentProductId || isCheckoutViewActive) backToStore();
   onlyWish = false;
   activeNav = "All";
   activeBubble = "Bridal";
@@ -3218,76 +4098,185 @@ $("#ctaBridal").onclick = () => {
 
 $("#openBagBtn").onclick = () => openBagDrawer(false);
 $("#q").oninput = e => {
-  if (currentProductId) backToStore();
+  if (currentProductId || isCheckoutViewActive) backToStore();
   searchTerm = e.target.value.trim().toLowerCase();
   renderGrid();
 };
 $("#sortSel").onchange = e => { sortBy = e.target.value; renderGrid(); };
 document.querySelectorAll('input[name="pm"]').forEach(r => r.onchange = updatePaymentUI);
 
-// Step 3: Confirm Payment & Auto-Send Order on WhatsApp to +91 9797787911
-$("#sendWaBtn").onclick = () => {
+// Checkout Page Controls
+document.querySelectorAll('input[name="coPm"]').forEach(r => r.onchange = () => {
+  if (isCheckoutViewActive) renderCheckoutPage();
+});
+document.querySelectorAll('input[name="coSlot"]').forEach(r => r.onchange = () => {
+  if (isCheckoutViewActive) renderCheckoutPage();
+});
+["#coName", "#coPhone", "#coAddr", "#coCityPin"].forEach(sel => {
+  const el = $(sel);
+  if (el) el.addEventListener("input", () => {
+    if (isCheckoutViewActive) renderCheckoutPage();
+  });
+});
+
+$("#coApplyPromoBtn").onclick = () => {
+  const rawCode = ($("#coPromoInput").value || "").trim().toUpperCase();
+  if (!rawCode) {
+    $("#coPromoErr").textContent = "Please enter a promo code (PINK10, BEAUTY50, BRIDAL15).";
+    return;
+  }
+  if (!PROMO_CODES[rawCode]) {
+    $("#coPromoErr").textContent = `Invalid code "${rawCode}". Try PINK10, BEAUTY50, or BRIDAL15.`;
+    return;
+  }
+  appliedPromoCode = rawCode;
+  $("#coPromoErr").textContent = "";
+  saveState();
+  renderBag();
+  renderCheckoutPage();
+};
+
+$("#coRemovePromoBtn").onclick = () => {
+  appliedPromoCode = "";
+  $("#coPromoInput").value = "";
+  $("#coPromoErr").textContent = "";
+  saveState();
+  renderBag();
+  renderCheckoutPage();
+};
+
+$("#coClearBagBtn").onclick = () => {
+  cart = {};
+  renderBag();
+  renderCheckoutPage();
+};
+
+$("#coClearHistBtn").onclick = () => {
+  orderHistory = [];
+  saveState();
+  renderOrderHistory();
+};
+
+function dispatchWhatsAppOrder({ isFullCheckout }) {
   const entries = getValidCartEntries();
-  const name = $("#custName").value.trim();
-  const phone = $("#custPhone").value.trim();
-  const addr = $("#custAddr").value.trim();
-  const err = $("#errMsg");
+  const name = (isFullCheckout ? $("#coName").value : $("#custName").value).trim();
+  const phone = (isFullCheckout ? $("#coPhone").value : $("#custPhone").value).trim();
+  const rawAddr = (isFullCheckout ? $("#coAddr").value : $("#custAddr").value).trim();
+  const cityPin = isFullCheckout ? $("#coCityPin").value.trim() : "";
+  const altPhone = isFullCheckout ? $("#coAltPhone").value.trim() : "";
+  const giftNote = isFullCheckout ? $("#coGiftNote").value.trim() : "";
+  const utrRef = isFullCheckout ? $("#coUtr").value.trim() : "";
+  const agreed = isFullCheckout ? $("#coAgreeCheck").checked : true;
+  const errEl = isFullCheckout ? $("#coErrMsg") : $("#errMsg");
 
   if (!entries.length) {
-    err.textContent = "Your bag is empty. Please add an available product/shade.";
+    errEl.textContent = "Your bag is empty. Please add an available product/shade.";
     return;
   }
-  if (!name || !/^\+?[0-9\s-]{10,15}$/.test(phone) || !addr) {
-    err.textContent = "Please enter your full name, valid 10-digit WhatsApp number, and delivery address.";
+  if (!name || !/^\+?[0-9\s-]{10,15}$/.test(phone) || !rawAddr) {
+    errEl.textContent = "Please enter your full name, valid 10-digit WhatsApp number, and delivery address.";
     return;
   }
-  err.textContent = "";
+  if (isFullCheckout && !agreed) {
+    errEl.textContent = "Please check the confirmation box above before placing your order.";
+    return;
+  }
+  errEl.textContent = "";
 
-  const orderId = "AC" + Date.now().toString().slice(-6);
-  const { mrpSum, discount, codFee, grandTotal, pm } = calcTotals();
+  const now = new Date();
+  const orderId = "AC" + now.getTime().toString().slice(-6);
+  const timestamp = now.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+  const { mrpSum, sellSum, prodDiscount, promoDiscount, promoInfo, codFee, slotFee, grandTotal, pm } = calcTotals({ useCheckoutPm: isFullCheckout });
+  const totalQty = entries.reduce((sum, { key }) => sum + (cart[key] || 0), 0);
+  const totalSavings = Math.max(0, prodDiscount + promoDiscount);
+  const deliverySlot = isFullCheckout ? getSelectedSlotLabel() : "Standard Free Delivery";
+  const fullAddr = cityPin ? `${rawAddr}, ${cityPin}` : rawAddr;
+  const cleanPhone = phone.replace(/\s+/g, "");
 
-  const itemLines = entries.map(({ key, prod, shade }) => {
+  const itemLines = entries.map(({ key, prod, shade }, idx) => {
     const q = cart[key];
-    return `• ${prod.n} — Shade: *${shade.name}* (${shade.finish}) × ${q} = ${inr(prod.p * q)}`;
+    return `${idx + 1}. *${prod.n}* — _${shade.name}_ (${shade.finish}) ×${q} → *${inr(prod.p * q)}*`;
   });
 
-  const payStatus = pm.startsWith("UPI")
-    ? "UPI Payment (Attaching payment screenshot below)"
+  const payMethodShort = pm.startsWith("UPI")
+    ? "UPI"
     : pm === "Bank Transfer"
-      ? "Bank Transfer (Attaching payment screenshot below)"
-      : "Cash on Delivery (Pay on arrival)";
+      ? "Bank Transfer"
+      : "COD";
+
+  const payNote = pm === "Cash on Delivery"
+    ? "Pay cash at doorstep"
+    : utrRef
+      ? `UTR/Ref: \`${utrRef}\` · Screenshot attached`
+      : "Payment screenshot attached in chat";
+
+  const billLines = [
+    `• MRP: ${inr(mrpSum)}`,
+    ...(totalSavings > 0 ? [`• Total Saved: *-${inr(totalSavings)}*${promoDiscount > 0 && promoInfo.rule ? ` (incl. ${promoInfo.rule.code}: -${inr(promoDiscount)})` : ""}`] : []),
+    `• Delivery: ${deliverySlot}${slotFee > 0 ? ` (+${inr(slotFee)})` : " (FREE)"}`,
+    ...(codFee > 0 ? [`• COD Fee: +${inr(codFee)}`] : []),
+    `• *Payable Total: ${inr(grandTotal)}*`
+  ];
+
+  const customerLines = [
+    `• Name: *${name}*`,
+    `• WhatsApp: ${cleanPhone}${altPhone ? ` | Alt: ${altPhone.replace(/\s+/g, "")}` : ""}`,
+    `• Address: ${fullAddr}`,
+    ...(giftNote ? [`• Note: _${giftNote}_`] : [])
+  ];
 
   lastOrderMsg = [
-    `*ADITYA COSMETIC — NEW ORDER #${orderId}*`,
-    ``,
-    `*Items Ordered:*`,
+    `🛍️ *ADITYA COSMETIC · ORDER #${orderId}*`,
+    `🕒 ${timestamp} | 📦 ${totalQty} item${totalQty === 1 ? "" : "s"}`,
+    `────────────────────`,
+    `*ITEMS*`,
     ...itemLines,
-    ``,
-    `Total MRP: ${inr(mrpSum)}`,
-    `Bag Discount Saved: -${inr(discount)}`,
-    `Shipping: FREE`,
-    ...(codFee > 0 ? [`COD Fee: ${inr(codFee)}`] : []),
-    `*Grand Total Payable: ${inr(grandTotal)}*`,
-    ``,
-    `*Payment Method:* ${pm}`,
-    `*Payment Status:* ${payStatus}`,
-    ``,
-    `*Customer Details:*`,
-    `Name: ${name}`,
-    `Customer WhatsApp No: ${phone}`,
-    `Delivery Address: ${addr}`,
-    ``,
-    `Please confirm my order! (Sending payment screenshot in this chat)`
+    `────────────────────`,
+    `*BILL SUMMARY*`,
+    ...billLines,
+    `────────────────────`,
+    `*PAYMENT (${payMethodShort})*`,
+    `• Mode: ${pm}`,
+    `• Status: ${payNote}`,
+    `────────────────────`,
+    `*CUSTOMER & DELIVERY*`,
+    ...customerLines,
+    `────────────────────`,
+    `Please confirm order #${orderId}.`
   ].join("\n");
 
   const waUrl = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(lastOrderMsg)}`;
-  $("#confHead").textContent = `Order #${orderId} Sent to WhatsApp (+91 9797787911)!`;
-  $("#confSub").textContent = `From Customer No: ${phone} • Total: ${inr(grandTotal)} (${pm}). Attach your payment screenshot in the WhatsApp chat!`;
-  $("#reopenWaLink").href = waUrl;
-  $("#confirmBanner").classList.add("show");
+
+  orderHistory.unshift({
+    id: orderId,
+    totalStr: inr(grandTotal),
+    pm: payMethodShort,
+    dateStr: timestamp,
+    itemsSummary: entries.map(({ key, prod, shade }) => `${prod.n} [${shade.name}] ×${cart[key]}`).join(", ")
+  });
+  orderHistory = orderHistory.slice(0, 10);
+  saveState();
+
+  if (isFullCheckout) {
+    $("#coConfHead").textContent = `Order #${orderId} Ready for WhatsApp (+91 9797787911)`;
+    $("#coConfSub").textContent = `${totalQty} item(s) • ${inr(grandTotal)} (${payMethodShort}) • Saved ${inr(totalSavings)}. Attach payment screenshot if prepaid.`;
+    $("#coOpenWaLink").href = waUrl;
+    $("#coConfirmBanner").classList.add("show");
+    renderOrderHistory();
+    renderCheckoutPage();
+  } else {
+    $("#confHead").textContent = `Order #${orderId} Ready for WhatsApp (+91 9797787911)`;
+    $("#confSub").textContent = `${totalQty} item(s) • ${inr(grandTotal)} (${payMethodShort}) • Saved ${inr(totalSavings)}. Attach payment screenshot if prepaid.`;
+    $("#reopenWaLink").href = waUrl;
+    $("#confirmBanner").classList.add("show");
+  }
 
   window.open(waUrl, "_blank");
-};
+}
+
+// Step 3 (Drawer) & Step 4 (Checkout Page): Confirm & Send on WhatsApp to +91 9797787911
+$("#sendWaBtn").onclick = () => dispatchWhatsAppOrder({ isFullCheckout: false });
+$("#coSendWaBtn").onclick = () => dispatchWhatsAppOrder({ isFullCheckout: true });
 
 // ====== SINGLE OWNER STUDIO MODAL (SHADE & COLOR EDITOR, DISABLE, OPTIONS) ======
 let ownerUnlocked = false;
@@ -3360,7 +4349,6 @@ function renderShadeEditorUI(containerId, prefix, draftList) {
     </div>
   `;
 
-  // Wire up shade editor events for this prefix
   const colorInp = $(`#${prefix}NewShadeColor`);
   const hexInp = $(`#${prefix}NewShadeHex`);
   colorInp.addEventListener("input", () => {
@@ -3430,6 +4418,12 @@ function renderAllProductsManagerList() {
   $("#customProdCount").textContent = customTotal;
   $("#disabledProdCount").textContent = disabledTotal;
 
+  const ownerAllBtn = $("#ownerShowAllBtn");
+  if (ownerAllBtn) {
+    ownerAllBtn.classList.toggle("expanded", showAllOwnerProducts);
+    ownerAllBtn.textContent = showAllOwnerProducts ? "Showing All ✓" : "Show All";
+  }
+
   const filtered = PRODUCTS.filter(p => {
     if (!filterVal) return true;
     const statusLabel = isProductDisabled(p) ? "disabled" : (p.stockStatus || "in_stock");
@@ -3437,7 +4431,7 @@ function renderAllProductsManagerList() {
   });
 
   if (!filtered.length) {
-    $("#allProdList").innerHTML = `<p style="margin:0;font-size:.84rem;color:var(--mute)">No matching products found.</p>`;
+    $("#allProdList").innerHTML = `<p style="margin:0;font-size:.84rem;color:var(--mute)">No matching products found. <button type="button" class="list-toggle-all-btn" data-show-all="owner-products">Show All</button></p>`;
     return;
   }
 
@@ -3638,7 +4632,6 @@ $("#ownerLoginBtn").onclick = () => {
   }
 };
 
-// Delegate interactions inside the two Shade & Color Editors (presets, inline edits, toggle, remove)
 document.addEventListener("input", e => {
   const t = e.target;
   const resolveEntry = attr => {
@@ -3950,6 +4943,7 @@ $("#saveEditProdBtn").onclick = () => {
 
   renderGrid();
   renderBag();
+  if (isCheckoutViewActive) renderCheckoutPage();
   renderAllProductsManagerList();
   if (currentProductId === prod.id) {
     renderDetailPage();
@@ -4022,6 +5016,7 @@ document.addEventListener("click", e => {
       renderNavAndBubbles();
       renderGrid();
       renderBag();
+      if (isCheckoutViewActive) renderCheckoutPage();
       renderAllProductsManagerList();
       if (currentProductId === delId) backToStore();
     }
@@ -4045,8 +5040,9 @@ $("#updatePinBtn").onclick = () => {
 refreshOwnerButtons();
 renderNavAndBubbles();
 renderGrid();
+updateShowAllButtonState();
 renderBag();
 syncViewWithHash();
 </script>
 </body>
-</htm>
+</html>
